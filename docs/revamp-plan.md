@@ -120,3 +120,17 @@ shared.
   stopping at bedtime.
 
 Waiting on: Shreyas to pick a direction (or mix).
+
+## Answers, round 5 (2026-12-14)
+
+- Shreyas: "I also want that sort of bullet point thing from the second, B
+  direction, on the first screen. Also use Claude design and the Impeccable
+  skill." Read as: Home gets B's tonight **timeline** (time, dot, rail,
+  "done by"). Which direction is the base is being confirmed.
+- **Impeccable** (pbakaus/impeccable, Apache-2.0, commit e009f2e,
+  v4.13.8) installed as a project skill in `.claude/skills/impeccable/`. Its
+  launcher downloads a native binary; we don't run it and use the skill's
+  documented no-launcher path (read PRODUCT.md / DESIGN.md directly).
+- **Claude design:** Anthropic's `frontend-design` and `Design` plugins were
+  offered for install in the Claude app; they're enabled per account, not in
+  the repo.
