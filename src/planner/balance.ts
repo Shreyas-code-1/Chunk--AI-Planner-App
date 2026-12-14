@@ -88,6 +88,8 @@ export function balance(placed: PlacedChunk[], prefs: Prefs, now: Date): Balance
     }
   }
 
+  keepPartOrder(days);
+
   return [...days.entries()]
     .filter(([, chunks]) => chunks.length > 0)
     .map(([planDate, chunks]) => {
@@ -102,6 +104,27 @@ export function balance(placed: PlacedChunk[], prefs: Prefs, now: Date): Balance
           loadMinutes > targetMinutes ? explainOverload(chunks, prefs) : null,
       };
     });
+}
+
+/**
+ * Moving the most-slack chunk can push Part 1 past Part 2. Give each
+ * assignment's days back to its parts in order, so Part n never comes after
+ * Part n+1. Only that assignment's own days are swapped, never a new day.
+ */
+function keepPartOrder(days: Map<PlanDate, PlacedChunk[]>): void {
+  const byAssignment = new Map<string, PlacedChunk[]>();
+  for (const chunks of days.values())
+    for (const c of chunks) byAssignment.set(c.assignmentId, [...(byAssignment.get(c.assignmentId) ?? []), c]);
+
+  for (const parts of byAssignment.values()) {
+    const dates = parts.map((c) => c.planDate).sort();
+    const ordered = [...parts].sort((a, b) => a.index - b.index);
+    ordered.forEach((chunk, i) => {
+      if (chunk.planDate === dates[i]) return;
+      days.set(chunk.planDate, (days.get(chunk.planDate) ?? []).filter((c) => c !== chunk));
+      days.set(dates[i], [...(days.get(dates[i]) ?? []), { ...chunk, planDate: dates[i] }]);
+    });
+  }
 }
 
 /**

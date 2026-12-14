@@ -1,0 +1,51 @@
+# Chunk revamp — plan and planner review
+
+Started 2026-12-14. Shreyas asked for a complete revamp of Chunk, both
+functionality and design. This file holds the plan, the answers and the
+findings; decisions that amend earlier docs also go in `docs/decision-log.md`.
+
+## Answers so far (2026-12-14)
+
+- **Branding kept:** the board's mascots (`design/mascot/`), the colour
+  palette in `src/theme/tokens.ts`, and both fonts (Baloo 2 + Nunito).
+- **Look:** a clean study-app look, using clean study apps online as
+  reference. Not yet chosen: Shreyas wants **2-3 directions** mocked up first.
+- **Process:** mockups go in **Figma** first, then get implemented in RN.
+- **Functionality:** "the planning isn't helping me right now", so the first
+  job is a review of the planner (below).
+- Shreyas works alone on this; no coordination with Caiden needed.
+- Ask before big changes.
+
+## Planner review
+
+Method: ran realistic weeks through `plan()` (5 assignments over a week; a
+late start at 21:00; an overloaded night; a 10-hour project).
+
+### Fixed
+
+1. **Parts ran out of order.** `balance()` moved whichever chunk had the most
+   slack, with no regard for part order. In the test week the essay's
+   Part 1 landed on Thursday, after Parts 2 (Tue) and 3 (Wed). Fixed in
+   `keepPartOrder()`; regression test in `plan.test.ts`.
+
+### Found, not changed yet (need a decision)
+
+2. **A chunk doesn't say what to do.** Every chunk is "Calc set · Part 2 of
+   4". The student still has to work out what Part 2 covers. Proposal: ask
+   for the size of the work where it has one (questions 1-24, pages 40-90,
+   1500 words) and cut it into concrete ranges ("Questions 7-12").
+3. **The first action repeats on every part.** Part 3 of a problem set still
+   says "Do question 1"; an essay's Part 3 still says "Write one sentence".
+   The first action only makes sense on Part 1.
+4. **Memorizing isn't spaced.** A 30-minute vocab quiz three days out is
+   planned as one 30-minute sitting on day one, then nothing. Spaced short
+   sessions, the last one the night before, are what work for recall.
+5. **Planned estimates are guesses.** Nearly every constant in
+   `src/planner/constants.ts` is marked GUESS, and learning from real
+   completions is built but switched off (`LEARNING_ENABLED = false`).
+
+### Checked and fine
+
+- Late start (21:00) plans from now, and stops at bedtime minus 30.
+- An overloaded night flags the task at risk and says why.
+- A 10-hour project is cut into 12 chunks over 9 days, never on the due day.

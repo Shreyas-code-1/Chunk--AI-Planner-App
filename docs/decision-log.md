@@ -1601,3 +1601,21 @@ to `feature/events` (840b346) and pushed. This also brought in everything
 persistence, EAS Update setup). No new EAS Update was published: the normal
 Expo Go link (EAS branch `main`) shows events only after the next
 `npm run publish`.
+
+## 2026-12-14 — Revamp: the board is no longer final
+
+Shreyas asked for a complete revamp of design and functionality
+(`docs/revamp-plan.md`). This **supersedes** the CLAUDE.md rule "The design
+is final. We are translating it, not reimplementing it" for layout, spacing,
+shadows and screen structure. Kept as branding: the mascots, the colour
+palette in `src/theme/tokens.ts`, and Baloo 2 + Nunito. New screens are
+mocked up in Figma (2-3 directions) and approved before RN work. Until a
+direction is chosen, existing screens stay as they are.
+
+## 2026-12-14 — Planner: parts stay in order
+
+`balance()` could move Part 1 of an assignment to a later day than Part 2.
+After balancing, each assignment's days are now given back to its parts in
+index order (`keepPartOrder()` in `src/planner/balance.ts`). Day loads can
+shift by the difference in part sizes; no chunk moves to a day its
+assignment didn't already use.

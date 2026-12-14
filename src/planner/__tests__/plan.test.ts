@@ -148,3 +148,23 @@ describe('plan', () => {
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
   });
 });
+
+describe('plan keeps parts in order', () => {
+  it('never schedules Part n after Part n+1, even when balancing moves work', () => {
+    // A week that once put "essay Part 1" on Thursday after Parts 2 and 3.
+    const essay = assignment({ title: 'English essay', mode: 'writing', minutes: 120, dueAt: dueIn(4, 8), dread: 'dreading' });
+    const all = [
+      assignment({ title: 'Calc set', mode: 'problems', minutes: 90, dueAt: dueIn(2, 8), dread: 'dreading' }),
+      essay,
+      assignment({ title: 'Bio reading', mode: 'reading', minutes: 45, dueAt: dueIn(1, 8), dread: 'fine' }),
+      assignment({ title: 'Vocab', mode: 'memorizing', minutes: 30, dueAt: dueIn(3, 8) }),
+      assignment({ title: 'DBQ', mode: 'writing', minutes: null, dueAt: dueIn(7, 8), dread: null }),
+    ];
+    const chunks = plan(all, prefs({ bedtime: 22 * 60 + 30 }), noHistory, NOW).days.flatMap((d) => d.chunks);
+    for (const a of all) {
+      const mine = chunks.filter((c) => c.assignmentId === a.id);
+      const byIndex = [...mine].sort((x, y) => x.index - y.index).map((c) => c.scheduledStart.getTime());
+      expect(byIndex).toEqual([...byIndex].sort((x, y) => x - y));
+    }
+  });
+});
