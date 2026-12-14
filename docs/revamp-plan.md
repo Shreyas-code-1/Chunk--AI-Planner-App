@@ -134,3 +134,6 @@ Waiting on: Shreyas to pick a direction (or mix).
 - **Claude design:** Anthropic's `frontend-design` and `Design` plugins were
   offered for install in the Claude app; they're enabled per account, not in
   the repo.
+- **Direction chosen: C · Chat with Chunk, plus B's timeline.** Home is the
+  chat thread; tonight's plan appears in it as a timeline card (time, dot,
+  rail, "done by"). Supersedes A and B as bases.
