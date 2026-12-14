@@ -1619,3 +1619,24 @@ After balancing, each assignment's days are now given back to its parts in
 index order (`keepPartOrder()` in `src/planner/balance.ts`). Day loads can
 shift by the difference in part sizes; no chunk moves to a day its
 assignment didn't already use.
+
+## 2026-12-14 — Impeccable pass on the revamp canvas
+
+Shreyas: "use all of them" (every Impeccable command). Report:
+`docs/design-critique-2026-12-14.md`; system: `DESIGN.md`.
+
+- **Add guesses, then asks.** Supersedes the first canvas's Add flow, which
+  asked length, then dread, then showed the plan. Chunk now shows the plan at
+  once with its guesses ("About an hour", "Feels meh") as tappable chips.
+- **Notifications are system UI.** Supersedes the custom orange-button
+  notification on the first Reminders board. Actions (Start now, In 15
+  minutes, Tomorrow) come from the iOS long-press menu.
+- **Snooze lives inside the chunk.** "In 15 min / Tomorrow" moved under
+  Start; the "This week?" chip and the header calendar button are removed
+  (the Week tab covers both).
+- **Type follows iOS text-style roles** (`DESIGN.md` Typography); weight 800
+  only for titles and the primary button. Supersedes the 13-25 px mix on the
+  first canvas.
+- **Outlined controls use `#D9C5B0`**, not `#F0E4D6`.
+- New states drawn: first run, missed chunk with one-tap replan and
+  reminders-off notice, done for tonight.

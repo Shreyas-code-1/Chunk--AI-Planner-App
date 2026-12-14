@@ -171,3 +171,6 @@ for these screens):
   SF Symbols in the RN build).
 
 Open: dark mode (Impeccable's iOS rules expect it; the palette has none yet).
+
+Impeccable pass (2026-12-14): every command run or accounted for; see
+`docs/design-critique-2026-12-14.md`. Canvas now has seven boards.
