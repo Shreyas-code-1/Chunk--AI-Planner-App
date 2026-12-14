@@ -70,3 +70,27 @@ late start at 21:00; an overloaded night; a 10-hour project).
   it's helping them. The chunking works but I'm not using the app right now."
   So the next research is user reviews, not feature lists.
 - **AI chat assistant: later**, after the non-AI features.
+
+## Answers, round 4 (2026-12-14) — the feature set
+
+Approved for the revamp, on top of concrete chunks, learning and reminders:
+
+1. **Open on one thing.** Home is the single next chunk, concrete, with Start.
+2. **Ten-second add.** One typed line; the form only if wanted.
+3. **One-tap replan** for a missed chunk; the mascot reacts to real effort.
+4. **Softer times.** Tonight is an order with a "done by"; clock times reflow.
+5. **Due-style reminders** (Shreyas: "how Due works, texting me, giving
+   notifications so I don't forget"). Read as the Due app: a reminder at a
+   chunk's start, then it **repeats every few minutes until you start it,
+   finish it or move it**, with a cap. Notification buttons: Start, Move to
+   later, Tomorrow. Local notifications (`expo-notifications`, installed).
+   - Assumption: "texting" means phone notifications, not SMS. Real SMS needs
+     a server and a paid SMS provider; ask before building that.
+   - Due's alerts that break through Focus mode need Apple's Time Sensitive
+     entitlement, so a native build: flagged, not in the Expo Go phase.
+
+Not chosen: calendar reading, the evening check-in and the day wrap were
+neither approved nor rejected; left out unless asked.
+
+Next: Figma mockups of 2-3 visual directions for Home (one thing), Add
+(one line) and a reminder, with the features above.
