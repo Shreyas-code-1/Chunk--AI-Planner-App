@@ -61,3 +61,49 @@ F. **Concrete chunks** and **learning from real times** (already approved).
 
 Not proposed yet: an AI chat assistant. It needs the Edge Function and the
 privacy work first (`docs/remaining-to-complete.md`, item 8).
+
+## What users say keeps them using an app (round 2, 2026-12-14)
+
+Asked by Shreyas: "check what users like about other apps and how it's
+helping them." Sources are App Store reviews, review sites and blogs, not
+studies, so treat them as directional.
+
+- **"It takes away all the decision making."** The most repeated praise for
+  Tiimo (Apple's 2025 iPhone App of the Year): it nudges you to the next thing
+  so you don't have to choose. Reviewers with executive dysfunction say it
+  helps them *start*.
+- **Flexible beats rigid.** Tiimo users like "anytime" tasks without a strict
+  slot. Motion's complaints are that its auto-schedule feels rigid and
+  overwhelming when plans change.
+- **Setup and upkeep kill apps.** Students drop planners over heavy setup,
+  maintenance, too many reminders, and the friction of opening the app at a
+  busy moment. Tiimo's main complaint is fiddly setup.
+- **Nudges at transitions.** Gentle reminders before and during a task
+  (Tiimo, Structured, Remind) are what users credit for following through.
+  Too many is a reason to quit, so they must be few and well-timed.
+- **Something that reacts to you.** Forest's tree and Finch's pet keep people
+  coming back; the pull is visible progress that responds to what you did.
+  The novelty fades ("month four: just a timer"), so it can't be the only
+  hook.
+- **One-swipe replan.** Structured users value fixing a missed task in one
+  swipe instead of rebuilding the day.
+- Motion's biggest complaints are price and billing dark patterns, not
+  scheduling. Worth remembering for the paywall.
+
+### What that suggests for Chunk
+
+Chunk's mascot is the "something that reacts" users like, and its chunking
+already removes the hardest decision. The gaps are friction and nudges:
+
+1. **Open on one thing.** Home shows the single next chunk, concrete
+   ("Calc: questions 7-12, 20 min") with a big Start, not a list to scan.
+2. **Reminders** (approved): one before each chunk, one if it's missed.
+   Capped, and quiet after bedtime.
+3. **Softer times.** Show tonight as an order with a "done by", and treat
+   clock times as a suggestion that reflows, rather than appointments.
+4. **Ten-second add.** One line ("calc pset 1-24 friday") instead of a form.
+5. **Mascot reacts to real effort**, not taps: finishing a chunk at 0 minutes
+   asks if it was really done.
+6. **One-tap replan** for a missed chunk: "Move to 7:15" / "Tomorrow".
+7. Later, needs a native build: a Home Screen widget and a Live Activity for
+   the running timer, so the plan is visible without opening the app.
