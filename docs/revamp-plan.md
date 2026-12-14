@@ -49,3 +49,15 @@ late start at 21:00; an overloaded night; a 10-hour project).
 - Late start (21:00) plans from now, and stops at bedtime minus 30.
 - An overloaded night flags the task at risk and says why.
 - A 10-hour project is cut into 12 chunks over 9 days, never on the due day.
+
+## Answers, round 2 (2026-12-14)
+
+- **Planner fixes wanted:** concrete chunks (#2), learning from real times
+  (#5, turn on `LEARNING_ENABLED` once it's checked). Not chosen: spaced
+  memorizing (#4), per-part first actions (#3).
+- **New:** the planner must **understand the student's schedule** and plan
+  around it, and we research how other planner apps do this first.
+- **The core complaint, in Shreyas's words:** "it's not like an assistant
+  helping me get it done, it's just a chunk and I can just click through all
+  of them." He doesn't follow the plan. The revamp has to make the app
+  actively help get the work done, not just list chunks to tick.
