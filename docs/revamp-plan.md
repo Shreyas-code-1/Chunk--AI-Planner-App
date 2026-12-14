@@ -61,3 +61,12 @@ late start at 21:00; an overloaded night; a 10-hour project).
   helping me get it done, it's just a chunk and I can just click through all
   of them." He doesn't follow the plan. The revamp has to make the app
   actively help get the work done, not just list chunks to tick.
+
+## Answers, round 3 (2026-12-14)
+
+- **Approved:** reminders (proposal C in `docs/planner-research.md`).
+- **Undecided** on calendar reading, the evening check-in, honest finishing
+  and the day wrap. Shreyas: "check what users like about other apps and how
+  it's helping them. The chunking works but I'm not using the app right now."
+  So the next research is user reviews, not feature lists.
+- **AI chat assistant: later**, after the non-AI features.
