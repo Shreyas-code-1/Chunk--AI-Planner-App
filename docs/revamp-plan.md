@@ -94,3 +94,29 @@ neither approved nor rejected; left out unless asked.
 
 Next: Figma mockups of 2-3 visual directions for Home (one thing), Add
 (one line) and a reminder, with the features above.
+
+## Figma directions (2026-12-14)
+
+File: https://www.figma.com/design/vxtM5hsRkt108CiFvxSDgi (Shreyas's drafts,
+"Chunk revamp — directions"). Every direction keeps the palette, Baloo 2 +
+Nunito and the board's mascot poses (14 home, 18 add, 16 studying). Each has
+Home (open on one thing) and Add (one line); the reminder lock screen is
+shared.
+
+- **A · Calm cards** (Structured / Tiimo feel). Cream page, white cards with
+  soft blurred shadows, the next chunk as one big card with Start, "Then"
+  list below, "Done by" line.
+- **B · Bold hero** (Forest / Opal feel). The next chunk fills an orange
+  gradient hero with the large mascot; tonight is a vertical timeline on a
+  sheet below. Add is a bottom sheet with a per-day bar preview. Keeps the
+  board's hard-edge shadow on the Start button only.
+- **C · Chat with Chunk** (Finch / Due feel). Home is a conversation: the
+  mascot says what's next, the chunk is a card in the thread, quick replies
+  (Start now / In 15 min / Tomorrow). Add is texting Chunk one line and
+  tapping replies. Replies are buttons and the parsing is deterministic, so
+  this needs **no AI** (AI chat stays "later").
+- **Reminders (all):** a notification 5 min before, then "Still on for
+  Calc?" every 5 min, up to 5 times, with Start / In 15 min / Tomorrow,
+  stopping at bedtime.
+
+Waiting on: Shreyas to pick a direction (or mix).
