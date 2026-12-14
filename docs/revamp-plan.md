@@ -137,3 +137,37 @@ Waiting on: Shreyas to pick a direction (or mix).
 - **Direction chosen: C · Chat with Chunk, plus B's timeline.** Home is the
   chat thread; tonight's plan appears in it as a timeline card (time, dot,
   rail, "done by"). Supersedes A and B as bases.
+
+## Claude Design canvas (2026-12-14)
+
+Shreyas: "Claude Design, not Figma." The Figma file stays as the earlier
+exploration; the working design is now the Claude Design canvas
+**"Chunk revamp — chat + timeline"**: https://claude.ai/artifact/Vsqh1Kn4x2m133kh8ZUw3v
+
+Four iPhone artboards (390×844), built with the Impeccable skill's iOS and
+Operate rules:
+
+1. **Home.** Chunk's chat thread. Tonight is a timeline card; the current row
+   expands into the next chunk (Questions 7-12, first step, Start). Quick
+   replies: In 15 min / Tomorrow / This week?. Composer "Tell Chunk what's
+   due…". iOS tab bar: Today, Week, Progress, You.
+2. **Add.** Type one line; Chunk replies with what it understood, asks length
+   and dread with tap replies, shows the plan per day, "Add to plan".
+3. **Focus.** Timer with the chunk's questions as a checklist; finishing early
+   asks "Did you finish questions 7-12?" (Yes / some / keep going).
+4. **Reminders.** Lock screen: "Calc in 5 minutes", then "Still on for
+   Calc?" every 5 min, up to 5 times, with Start / In 15 min / Tomorrow.
+
+Design decisions that change the old board (supersede `design/board.html`
+for these screens):
+
+- **Primary buttons use ink text on orange** (`#211710` on `#FA7814`,
+  5.1:1). White on brand orange is 2.7:1 and fails WCAG even for large text.
+- **Secondary text is `#7A6A5E`** (5.0:1 on the page). `#8A7A6E` (4.0:1) and
+  `#B4A498` (2.3:1) fail for text and are no longer used for it.
+- **Soft blurred shadows only**; the hard offset edge (`shadows.hardEdge`) is
+  not used in the new screens.
+- No eyebrow/kicker labels above headings, no emoji as icons (stroke SVG;
+  SF Symbols in the RN build).
+
+Open: dark mode (Impeccable's iOS rules expect it; the palette has none yet).
