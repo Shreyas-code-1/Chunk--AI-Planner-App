@@ -12,7 +12,10 @@ colors:
   done-teal: "#1E6F63"
   teal-wash: "#E0EFEC"
   hairline: "#F0E4D6"
-  control-edge: "#D9C5B0"
+  button-gray: "#F3ECE4"
+  orange-tint: "#FFE9D6"
+  tint-ink: "#A34A00"
+  field-edge: "#E6D8C9"
   rail: "#EFE1D2"
   dot-empty: "#C9B6A3"
 typography:
@@ -82,17 +85,17 @@ components:
     backgroundColor: "{colors.chunk-orange}"
     textColor: "{colors.ink-deep}"
     typography: "{typography.body}"
-    rounded: "{rounded.button}"
-    height: 52px
+    rounded: "{rounded.pill}"
+    height: 50px
   button-secondary:
-    backgroundColor: "{colors.card-white}"
+    backgroundColor: "{colors.button-gray}"
     textColor: "{colors.ink}"
     typography: "{typography.subhead}"
     rounded: "{rounded.control}"
     height: 44px
   chip:
-    backgroundColor: "{colors.card-white}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.orange-tint}"
+    textColor: "{colors.tint-ink}"
     typography: "{typography.subhead}"
     rounded: "{rounded.pill}"
     height: 44px
@@ -155,9 +158,9 @@ the old board's hard offset shadows and stroked text.
   on cream). Nothing lighter carries text.
 - **Cream Page** (#FFFBF5), **Card White** (#FFFFFF), **Amber Wash**
   (#FBE3C4, mascot ground and notices).
-- **Hairline** (#F0E4D6): separators only. **Control Edge** (#D9C5B0, 1.7:1
-  on white): the
-  border of every outlined button and chip.
+- **Hairline** (#F0E4D6): separators only. **Button Gray** (#F3ECE4) fills
+  secondary buttons; **Orange Tint** (#FFE9D6) with **Tint Ink** (#A34A00)
+  marks Chunk's guesses.
 
 ### Named rules
 - White text never sits on orange (2.7:1 fails).
@@ -171,7 +174,8 @@ app pins light appearance rather than shipping a mechanical invert.
 ## Typography
 
 Brand faces are pinned (Shreyas: "Keep both"): **Baloo 2** for titles,
-**Nunito** for everything else. They stand in for SF Pro, so they must follow
+**Nunito** for reading text. **Button labels and the composer use the system
+font** (SF Pro), as iOS controls do (2026-12-15). They stand in for SF Pro, so they must follow
 the iOS text-style roles and scale with Dynamic Type.
 
 - **Display** 34/40 Baloo 800: celebration headline only ("Done for tonight").
@@ -213,12 +217,24 @@ student). Cards 22. Primary buttons 16. Secondary buttons 14. Chips and pills
 
 ## Components
 
-- **Primary button:** 52 pt, orange, ink-deep 17/800 label, optional filled
-  play icon. One per screen.
-- **Secondary button / chip:** 44 pt, white, 1.5 pt Control Edge border,
-  subhead label.
-- **Guess chip** (Add): a chip with a chevron showing a value Chunk guessed;
-  tapping opens an action sheet of alternatives.
+Button system (2026-12-15, replaces the outlined buttons): iOS button
+styles, labels in the system font (SF Pro, semibold), no outlines.
+
+- **Filled** (one per screen): orange capsule, 50 pt, ink-deep SF 17/600
+  label, optional 14 pt play glyph. Start, Add to plan, Keep going, Turn on
+  reminders.
+- **Gray**: warm grey `#F3ECE4` capsule, 44 pt, ink SF 15/600. Secondary
+  choices: In 15 min, Tomorrow, Move to 6:10, example lines. 50 pt / 17 when
+  it sits beside a filled button (Change days).
+- **Tinted pop-up**: orange tint `#FFE9D6`, text `#A34A00` (5.1:1), SF 15/600,
+  up/down chevron. Only for a value Chunk guessed that the student can change
+  ("About an hour", "Feels meh"); opens a menu.
+- **Plain**: no fill, `#A34A00` SF 17/400. Dismissive choices ("Not now").
+- **Composer**: white 44 pt capsule field, 1 pt `#E6D8C9` edge (the only
+  outlined control: it is a text field), SF 17 regular placeholder. Send is a
+  34 pt circle, greyed (`#EFE4D8`) while empty, orange with an ink arrow once
+  there is text.
+
 - **Timeline row:** 38 pt time column, 14 pt dot column with a 2 pt rail,
   title and duration. The current row expands: Title 1, meta, first-step box,
   Start, then "In 15 min" and "Tomorrow".

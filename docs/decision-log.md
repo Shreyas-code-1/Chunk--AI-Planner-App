@@ -1640,3 +1640,21 @@ Shreyas: "use all of them" (every Impeccable command). Report:
 - **Outlined controls use `#D9C5B0`**, not `#F0E4D6`.
 - New states drawn: first run, missed chunk with one-tap replan and
   reminders-off notice, done for tonight.
+
+## 2026-12-15 — Buttons redesigned
+
+Shreyas (via another chat): the buttons' "font, style and outline look
+vibe-coded"; redesign them with Impeccable and references from clean study
+apps, keep mascots and palette, show before building.
+
+Supersedes the 2026-12-14 outlined controls (`#D9C5B0` 1.5 pt borders, Nunito
+800 labels, 16 pt-radius slabs). Now iOS button styles in SF Pro semibold:
+filled orange capsule for the one main action, warm-grey fill for secondary
+choices, orange-tinted pop-up for Chunk's guesses, plain text for "Not now",
+and an iMessage-style composer whose send button stays grey until there is
+text. Spec: `DESIGN.md` Components. Before/after: the Buttons board on the
+canvas.
+
+References: Dribbble and Mobbin pages are login-gated and the searches
+returned no usable shots, so the styles follow Apple's UIButton
+configurations (filled, tinted, gray, plain) and iMessage's input bar.
