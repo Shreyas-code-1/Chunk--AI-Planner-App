@@ -1,0 +1,255 @@
+{
+ "tReadyMs": 724,
+ "metrics": {
+  "JSHeapUsedSize": 21206996,
+  "Nodes": 19309,
+  "LayoutCount": 6,
+  "RecalcStyleCount": 8,
+  "ScriptDuration": 0.131908,
+  "LayoutDuration": 0.111472,
+  "TaskDuration": 0.717952
+ },
+ "console": [],
+ "frames": [
+  {
+   "i": 0,
+   "x": 520,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.2 WELCOME",
+   "file": "00-2.2-WELCOME.png"
+  },
+  {
+   "i": 1,
+   "x": 966,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.3 GOALS",
+   "file": "01-2.3-GOALS.png"
+  },
+  {
+   "i": 2,
+   "x": 1412,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.4 NAME + GRADE",
+   "file": "02-2.4-NAME-GRADE.png"
+  },
+  {
+   "i": 3,
+   "x": 1858,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.5 CLASSES",
+   "file": "03-2.5-CLASSES.png"
+  },
+  {
+   "i": 4,
+   "x": 2304,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.6 STUDY STYLE",
+   "file": "04-2.6-STUDY-STYLE.png"
+  },
+  {
+   "i": 5,
+   "x": 2750,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.7 YOUR WEEK",
+   "file": "05-2.7-YOUR-WEEK.png"
+  },
+  {
+   "i": 6,
+   "x": 3196,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.8 WHEN YOU START",
+   "file": "06-2.8-WHEN-YOU-START.png"
+  },
+  {
+   "i": 7,
+   "x": 3642,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.9 WHAT GOES WRONG",
+   "file": "07-2.9-WHAT-GOES-WRONG.png"
+  },
+  {
+   "i": 8,
+   "x": 4088,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.10 DAILY PACE",
+   "file": "08-2.10-DAILY-PACE.png"
+  },
+  {
+   "i": 9,
+   "x": 4534,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.11 WITH CHUNK VS ALONE",
+   "file": "09-2.11-WITH-CHUNK-VS-ALONE.png"
+  },
+  {
+   "i": 10,
+   "x": 4980,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.12 YOUR PROGRESS CURVE",
+   "file": "10-2.12-YOUR-PROGRESS-CURVE.png"
+  },
+  {
+   "i": 11,
+   "x": 5426,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.13 IMPORT WORK",
+   "file": "11-2.13-IMPORT-WORK.png"
+  },
+  {
+   "i": 12,
+   "x": 6314,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.15 YOUR FIRST PLAN",
+   "file": "12-2.15-YOUR-FIRST-PLAN.png"
+  },
+  {
+   "i": 13,
+   "x": 7202,
+   "y": 1474,
+   "h": 848,
+   "lbl": "2.17 LOG IN",
+   "file": "13-2.17-LOG-IN.png"
+  },
+  {
+   "i": 14,
+   "x": 78,
+   "y": 2527,
+   "h": 848,
+   "lbl": "3.1 HOME",
+   "file": "14-3.1-HOME.png"
+  },
+  {
+   "i": 15,
+   "x": 524,
+   "y": 2527,
+   "h": 848,
+   "lbl": "3.2 TODAY — PATH",
+   "file": "15-3.2-TODAY-PATH.png"
+  },
+  {
+   "i": 16,
+   "x": 1412,
+   "y": 2527,
+   "h": 848,
+   "lbl": "3.4 CHUNK COMPLETE",
+   "file": "16-3.4-CHUNK-COMPLETE.png"
+  },
+  {
+   "i": 17,
+   "x": 1858,
+   "y": 2527,
+   "h": 848,
+   "lbl": "3.5 ALL WORK",
+   "file": "17-3.5-ALL-WORK.png"
+  },
+  {
+   "i": 18,
+   "x": 2304,
+   "y": 2527,
+   "h": 848,
+   "lbl": "3.6 ADD ASSIGNMENT",
+   "file": "18-3.6-ADD-ASSIGNMENT.png"
+  },
+  {
+   "i": 19,
+   "x": 2750,
+   "y": 2527,
+   "h": 848,
+   "lbl": "3.7 THE CHUNKING MOMENT",
+   "file": "19-3.7-THE-CHUNKING-MOMENT.png"
+  },
+  {
+   "i": 20,
+   "x": 520,
+   "y": 3580,
+   "h": 848,
+   "lbl": "4.2 ASK CHUNK",
+   "file": "20-4.2-ASK-CHUNK.png"
+  },
+  {
+   "i": 21,
+   "x": 966,
+   "y": 3580,
+   "h": 848,
+   "lbl": "4.3 STUDY MODES",
+   "file": "21-4.3-STUDY-MODES.png"
+  },
+  {
+   "i": 22,
+   "x": 1412,
+   "y": 3580,
+   "h": 848,
+   "lbl": "4.4 QUIZ",
+   "file": "22-4.4-QUIZ.png"
+  },
+  {
+   "i": 23,
+   "x": 1858,
+   "y": 3580,
+   "h": 848,
+   "lbl": "4.5 QUIZ RESULT",
+   "file": "23-4.5-QUIZ-RESULT.png"
+  },
+  {
+   "i": 24,
+   "x": 78,
+   "y": 4633,
+   "h": 848,
+   "lbl": "5.1 PROGRESS",
+   "file": "24-5.1-PROGRESS.png"
+  },
+  {
+   "i": 25,
+   "x": 524,
+   "y": 4633,
+   "h": 848,
+   "lbl": "5.2 PROFILE",
+   "file": "25-5.2-PROFILE.png"
+  },
+  {
+   "i": 26,
+   "x": 970,
+   "y": 4633,
+   "h": 848,
+   "lbl": "5.3 EMPTY STATE",
+   "file": "26-5.3-EMPTY-STATE.png"
+  },
+  {
+   "i": 27,
+   "x": 1416,
+   "y": 4633,
+   "h": 848,
+   "lbl": "5.4 URGENT DEADLINE",
+   "file": "27-5.4-URGENT-DEADLINE.png"
+  },
+  {
+   "i": 28,
+   "x": 1862,
+   "y": 4633,
+   "h": 848,
+   "lbl": "5.5 OFFLINE",
+   "file": "28-5.5-OFFLINE.png"
+  },
+  {
+   "i": 29,
+   "x": 2308,
+   "y": 4633,
+   "h": 848,
+   "lbl": "5.6 SOMETHING WENT WRONG",
+   "file": "29-5.6-SOMETHING-WENT-WRONG.png"
+  }
+ ]
+}

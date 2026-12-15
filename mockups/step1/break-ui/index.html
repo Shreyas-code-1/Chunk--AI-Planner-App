@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>break-ui · current Chunk (3.1 Home header + 3.5 All work)</title>
+<!--
+  Dev-only harness. A web replica of two CURRENT screens, translated 1:1 from
+  src/app/(app)/home.tsx and src/app/(app)/all-work.tsx styles and logic
+  (initials, plural strings, segment bar). Yoga defaults are mirrored:
+  flex:1 children shrink (min-width:0) and RN Text breaks long words.
+  Data enters only through FIXTURES below; the markup never changes per state.
+-->
+<style>
+  @font-face { font-family: Baloo; src: url(fonts/Baloo2_800ExtraBold.ttf); font-weight: 800; }
+  @font-face { font-family: Nunito; src: url(fonts/Nunito_600SemiBold.ttf); font-weight: 600; }
+  @font-face { font-family: Nunito; src: url(fonts/Nunito_800ExtraBold.ttf); font-weight: 800; }
+  @font-face { font-family: Nunito; src: url(fonts/Nunito_900Black.ttf); font-weight: 900; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #FFFBF5; font-family: Nunito, system-ui; color: #3A2A20; padding-bottom: 90px; }
+  .screen { max-width: var(--w, 390px); margin: 0 auto; padding: 16px 20px; }
+  div, span, p { overflow-wrap: anywhere; } /* RN Text breaks unbreakable words */
+  /* home.tsx header */
+  .head { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 20px; background: #FA7814; color: #fff; display: flex; align-items: center; justify-content: center; font: 800 15px Nunito; }
+  .greeting { flex: 1; min-width: 0; }
+  .date { font: 600 12px Nunito; color: #8A7A6E; }
+  .hello { font: 800 22px Baloo; line-height: 1.15; }
+  .streak { background: #3A2A20; color: #fff; border-radius: 99px; padding: 6px 10px; font: 900 13px Nunito; }
+  .bell { width: 36px; height: 36px; border-radius: 18px; border: 2px solid #EFE1D2; background: #fff; }
+  .says { margin-top: 14px; background: #FA7814; border-radius: 22px; padding: 16px; color: #fff; box-shadow: 0 6px 0 #C65E06; }
+  .says small { font: 900 11px Nunito; letter-spacing: .08em; }
+  .says b { display: block; font: 800 22px Baloo; }
+  /* all-work.tsx card */
+  h2 { font: 800 28px Baloo; margin: 22px 0 6px; }
+  .group { font: 900 11.5px Nunito; letter-spacing: .08em; color: #8A7A6E; margin: 14px 0 8px; }
+  .card { background: #fff; border: 2px solid #EFE1D2; border-radius: 22px; padding: 16px; margin-bottom: 10px; box-shadow: 0 6px 0 #EFE1D2; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .chip { width: 40px; height: 40px; border-radius: 12px; background: #E0EFEC; color: #1E6F63; font: 900 12px Nunito; display: flex; align-items: center; justify-content: center; }
+  .text { flex: 1; min-width: 0; }
+  .title { font: 800 16px Nunito; white-space: pre-wrap; }
+  .meta { margin-top: 1px; font: 600 12px Nunito; color: #8A7A6E; }
+  .pct { font: 800 22px Baloo; color: #FA7814; }
+  .segs { margin-top: 12px; display: flex; gap: 5px; }
+  .seg { flex: 1; height: 9px; border-radius: 5px; background: #F2E7DA; }
+  .seg.done { background: #FA7814; }
+  .empty { margin-top: 16px; background: #fff; border: 2px solid #EFE1D2; border-radius: 22px; padding: 18px; font: 600 14px Nunito; }
+  /* harness chrome: plain, not under test */
+  #toggle { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; background: #e5e5e5; border-radius: 9px; padding: 2px; font: 13px system-ui; z-index: 9; }
+  #toggle button { border: 0; background: none; padding: 6px 10px; border-radius: 7px; cursor: pointer; font: inherit; color: #111; }
+  #toggle button[aria-pressed=true] { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+</style>
+</head>
+<body>
+<main class="screen" id="app"></main>
+<nav id="toggle" aria-label="Dataset"></nav>
+<script>
+const day = (s) => new Date(s + 'T12:00:00');
+const row = (title, abbrev, n, done, minutesLeft, due) => ({ title, abbrev, n, done, minutesLeft, due });
+const FIXTURES = {
+  demo: { name: 'Maya Chen', date: 'Wednesday, May 14', streak: 12, left: 3, rows: [
+    row('Chapter 4 Notes', 'Bio', 5, 3, 44, '2025-05-15'),
+    row('Problem set 7', 'Alg', 2, 0, 45, '2025-05-15'),
+    row('Lab safety quiz', 'Bio', 1, 0, 30, '2025-05-16'),
+    row('Gatsby essay', 'Eng', 6, 0, 180, '2025-05-19') ] },
+  worst: { name: '🦊 Aleksandra Wiśniewska-Kowalczyk', date: 'Wednesday, September 24', streak: 1284, left: 1, rows: [
+    row("AP Lang rhetorical analysis: Frederick Douglass, 'What to the Slave Is the Fourth of July?' (final draft + peer review)", 'Eng', 24, 0, 1180, '2025-09-26'),
+    row('Read', 'Hist', 1, 0, 5, '2025-09-24'),
+    row("Đặng Thị Ngọc Hân's group project: biology lab write-up", 'Bio', 60, 2, 1160, '2025-09-30'),
+    row('Problem set 7 (Q1–Q40)\nshow all work', 'Alg', 3, 3, 0, '2025-09-24'),
+    row('Differentialgleichungsübungsaufgaben', 'Calc', 4, 1, 135, '2025-10-02') ] },
+  empty: { name: '', date: 'Wednesday, May 14', streak: 0, left: 0, rows: [] },
+  one:   { name: 'J', date: 'Wednesday, May 14', streak: 1, left: 1, rows: [ row('Essay outline', 'Eng', 1, 0, 20, '2025-05-15') ] },
+  huge:  { name: 'Sam Lee', date: 'Wednesday, May 14', streak: 40, left: 9, rows: Array.from({ length: 1000 }, (_, i) =>
+    row(`Assignment ${i + 1}`, ['Bio', 'Alg', 'Eng', 'Hist'][i % 4], 4, i % 5, 120, `2025-${String(5 + (i % 6)).padStart(2, '0')}-${String(1 + (i % 27)).padStart(2, '0')}`)) },
+};
+const LABELS = { demo: 'Demo data', worst: 'Worst case', empty: 'Empty', one: 'One', huge: '1,000 rows' };
+const DAY_FORMAT = { weekday: 'short', month: 'short', day: 'numeric' };
+// home.tsx:65-72, verbatim logic
+const initials = (n) => n.split(' ').map((p) => p[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function render(key) {
+  const f = FIXTURES[key];
+  const groups = {};
+  f.rows.forEach((r) => (groups[r.due] ||= []).push(r));
+  const card = (r) => {
+    const left = r.n - r.done, isDone = left === 0, pct = r.n === 0 ? 0 : Math.round((r.done / r.n) * 100);
+    const meta = isDone ? `${r.n} ${r.n === 1 ? 'chunk' : 'chunks'} done`
+      : `${left} ${left === 1 ? 'chunk' : 'chunks'} left · ${r.minutesLeft} min · due ${day(r.due).toLocaleDateString(undefined, DAY_FORMAT)}`;
+    return `<div class="card"><div class="row"><div class="chip">${esc(r.abbrev)}</div><div class="text"><div class="title">${esc(r.title)}</div><div class="meta">${esc(meta)}</div></div><div class="pct">${pct}%</div></div>
+      <div class="segs">${Array.from({ length: r.n }, (_, i) => `<div class="seg${i < r.done ? ' done' : ''}"></div>`).join('')}</div></div>`;
+  };
+  document.getElementById('app').innerHTML = `
+    <div class="head"><div class="avatar">${esc(initials(f.name))}</div>
+      <div class="greeting"><div class="date">${esc(f.date)}</div><div class="hello">${esc(f.name ? 'Hi ' + f.name : 'Hi there')}</div></div>
+      <div class="streak">🔥 ${f.streak}</div><div class="bell"></div></div>
+    <div class="says"><small>CHUNK SAYS · ${f.left} ${f.left === 1 ? 'CHUNK' : 'CHUNKS'} LEFT</small><b>${f.left} ${f.left === 1 ? 'chunk' : 'chunks'} left</b></div>
+    <h2>All work</h2>
+    ${f.rows.length === 0 ? '<div class="empty">No work yet. Tap the plus to add your first assignment.</div>'
+      : Object.keys(groups).sort().map((k) => `<div class="group">${day(k).toLocaleDateString(undefined, DAY_FORMAT).toUpperCase()}</div>${groups[k].map(card).join('')}`).join('')}`;
+  document.querySelectorAll('#toggle button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === key));
+}
+const nav = document.getElementById('toggle');
+nav.innerHTML = Object.keys(FIXTURES).map((k) => `<button data-k="${k}">${LABELS[k]}</button>`).join('');
+nav.onclick = (e) => { const k = e.target.dataset.k; if (!k) return; const u = new URL(location); u.searchParams.set('data', k); history.replaceState(null, '', u); render(k); };
+const p = new URLSearchParams(location.search);
+if (p.get('w')) document.documentElement.style.setProperty('--w', p.get('w') + 'px');
+render(FIXTURES[p.get('data')] ? p.get('data') : 'demo');
+</script>
+</body>
+</html>
