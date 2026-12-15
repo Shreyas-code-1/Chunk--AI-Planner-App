@@ -1,0 +1,72 @@
+/*
+  Chunk redesign tokens — light appearance (dark comes after the main screens
+  are approved). Proposed in step2/direction.md; nothing here is approved yet.
+
+  Fonts: the system font. On an iPhone this is SF Pro / SF Pro Rounded.
+  Elsewhere Inter stands in, so screenshots taken on Linux read close to SF.
+*/
+:root {
+  /* ── Colour: warm neutrals carry the screen; orange has one job ── */
+  --bg: #F7F3EE;            /* grouped background, warm, never #FFF */
+  --surface: #FFFDFA;       /* cards, sheets, rows: warm white */
+  --fill: #EFE8E0;          /* secondary fills: Chunk's bubble, secondary button, chips */
+  --separator: #E4DBD1;     /* hairlines; decorative only (1.5:1) */
+  --label: #2B211B;         /* 14.2:1 on bg */
+  --label-2: #6E625A;       /* secondary text, 5.3:1 on bg, 4.9:1 on fill */
+  --label-3: #8F8279;       /* disabled / ≥18pt only, 3.7:1 */
+  --brand: #FA7814;         /* Chunk orange: the primary action + Chunk himself */
+  --on-brand: #2B211B;      /* ink on orange, 5.8:1 (white fails at 2.7:1) */
+  --brand-text: #B4530A;    /* orange as text/link, 4.6:1 on bg */
+  --brand-tint: #FFE9D6;    /* pop-up / tinted button ground */
+  --on-brand-tint: #A34A00; /* 5.05:1 */
+  --done: #1F7A6C;          /* finished chunks; 5.1:1 on surface, white on it 5.2:1 */
+  --done-tint: #E2F0EC;
+  --due: #9A6200;           /* due soon; 4.6:1 on --due-tint */
+  --due-tint: #FFF1D6;
+  --danger: #B4302A;        /* destructive; 6.1:1 on surface */
+  --focus: #B4530A;         /* keyboard focus ring */
+
+  /* ── Type: iOS Dynamic Type "Large" defaults; 11pt floor ── */
+  --font: -apple-system, "SF Pro Text", Inter, system-ui, sans-serif;
+  --font-display: ui-rounded, "SF Pro Rounded", -apple-system, "Inter Display", Inter, system-ui, sans-serif;
+  --t-large-title: 700 34px/41px var(--font-display);
+  --t-title1: 700 28px/34px var(--font-display);
+  --t-title2: 700 22px/28px var(--font-display);
+  --t-title3: 600 20px/25px var(--font);
+  --t-headline: 600 17px/22px var(--font);
+  --t-body: 400 17px/22px var(--font);
+  --t-callout: 400 16px/21px var(--font);
+  --t-subhead: 400 15px/20px var(--font);
+  --t-footnote: 400 13px/18px var(--font);
+  --t-caption1: 400 12px/16px var(--font);
+  --t-caption2: 500 11px/13px var(--font);
+  --track-large: -0.02em;   /* tighten as it grows (apple-design §15) */
+  --track-body: -0.01em;
+
+  /* ── Space: 4pt grid; 16pt screen margins ── */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+  --margin: 16px;
+  --tap: 44px;              /* minimum target */
+
+  /* ── Radii ── */
+  --r-chip: 8px;
+  --r-control: 12px;
+  --r-card: 20px;
+  --r-sheet: 28px;
+  --r-pill: 999px;
+
+  /* ── Depth: fills, not shadows; one elevation for floating layers ── */
+  --elev-float: 0 8px 24px rgba(43, 33, 27, 0.10), 0 1px 2px rgba(43, 33, 27, 0.06);
+  --material-bar: rgba(247, 243, 238, 0.78);  /* + backdrop-filter: blur(20px) saturate(180%) */
+
+  /* ── Motion ── */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --press-in: 100ms;
+  --press-out: 160ms;
+  --press-scale: 0.97;
+  --enter: 320ms;
+  --exit: 200ms;
+  --sheet: 420ms;
+}

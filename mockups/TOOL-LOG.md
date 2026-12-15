@@ -28,3 +28,16 @@ starts. Stand-ins, logged as substitutes, never as the MCP:
 | 14 | 1 | Home, All work | chrome-devtools (substitute: Playwright, 390/320/430 + 200% zoom) | 11 screenshots; 2 Broken, 6 Ugly, 2 Fragile → `step1/break-ui.md` |
 | 15 | 1 | all | Skill: `find-animation-opportunities` (+ grep of Reanimated/Pressable/haptics in `src/`) | 6 opportunities kept, 5 rejected → `step1/animation-opportunities.md` |
 | 16 | 1 | all | Write `step1/top-10-problems.md` | Ranked the 10 biggest problems from all Step 1 evidence |
+| 17 | 2 | all | Skill: `apple-design` | Springs (damping 1.0 / 0.7), materials, SF + Rounded, Dynamic Type scale → direction §3–5 |
+| 18 | 2 | all | Skill: `taste-skill` + `start.mjs deal --page software --trade saas` and `types` | Dealt palettes rejected for a mascot app (kept orange); type deal "funnel" weighed, SF Rounded chosen; gate armed in `mockups/` |
+| 19 | 2 | all | Skill: `emil-design-eng` | Press 0.97 / 100–160 ms, ease-out curves, never scale(0), reduced-motion rules |
+| 20 | 2 | all | Read `ask-emil/SKILL.md` (user-only, router) | Confirmed route: prototype → pick-ui-library → choreograph → break-ui |
+| 21 | 2 | all | Skill: `animation-vocabulary` | Named the 7 motion moments (Press feedback, Stagger, Pop in, Layout animation…) |
+| 22 | 2 | Tonight, Add, Replan, Done | Skill: `choreograph` | First-paint timeline (one entrance per container, shrinking gaps) |
+| 23 | 2 | — | Skill: `pick-ui-library` → refused (user-only) | Gap list prepared for the user to run it |
+| 24 | 2 | Tonight | Skill: `prototype` → refused (user-only) | Hero built as a single direction instead; user asked to run `/prototype` |
+| 25 | 2 | all | shadcn MCP (substitute: git clone react-native-reusables @7df9e76) | 33-component catalogue, mapping in direction §6 |
+| 26 | 2 | all | Bash/python WCAG contrast calc | All text pairs ≥4.5:1; white on orange 2.7 → ink on orange |
+| 27 | 2 | Tonight | Write `tokens.css`, `step2/hero-tonight.html`; copy 5 mascot poses + head crop into `assets/mascot` | Hero prototype, light |
+| 28 | 2 | Tonight | chrome-devtools (substitute: Playwright @2x, 390 + 430) | 0 errors, 0 targets <44; fixed wrapped composer placeholder + inactive tab contrast |
+| 29 | 2 | all | Write `step2/direction.md` | Palette, type, space, motion, components, screen list |

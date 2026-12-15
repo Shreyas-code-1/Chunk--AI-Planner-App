@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F3EE">
+<title>Chunk · Tonight (hero prototype, light)</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { background: #d9d2ca; font: var(--t-body); color: var(--label); letter-spacing: var(--track-body); }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; letter-spacing: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 10px; }
+
+  /* the phone: 390 x 844 points */
+  .phone { position: relative; width: 390px; height: 844px; margin: 24px auto; background: var(--bg); border-radius: 48px; overflow: hidden; box-shadow: 0 30px 60px rgba(43,33,27,.18); }
+  @media (max-width: 430px) { body { background: var(--bg); } .phone { margin: 0; width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; } }
+  .status { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 14px 32px 0 40px; font: 600 17px/22px var(--font); }
+  .status svg { display: block; }
+  .scroll { position: absolute; inset: 54px 0 0; overflow-y: auto; padding-bottom: 180px; overscroll-behavior: contain; }
+
+  /* large title */
+  header { padding: 4px var(--margin) 0; }
+  .eyebrow { font: var(--t-subhead); color: var(--label-2); }
+  h1 { font: var(--t-large-title); letter-spacing: var(--track-large); margin-top: 2px; }
+
+  /* Chunk's message: the one thing */
+  .msg { display: flex; gap: 10px; align-items: flex-end; padding: 16px var(--margin) 0; }
+  .avatar { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: var(--brand-tint); overflow: hidden; }
+  .avatar img { width: 120%; margin: 2px 0 0 -2px; display: block; }
+  .bubble { background: var(--fill); border-radius: 20px 20px 20px 6px; padding: 12px 14px; font: var(--t-callout); max-width: 290px; }
+  .bubble b { font-weight: 600; }
+
+  /* Tonight's timeline */
+  .plan { margin: 20px var(--margin) 0; }
+  .plan-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 8px; }
+  .plan-head h2 { font: var(--t-title3); }
+  .plan-head span { font: var(--t-footnote); color: var(--label-2); font-variant-numeric: tabular-nums; }
+  ol { list-style: none; position: relative; }
+  ol::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; border-left: 2px dotted var(--separator); }
+  li { position: relative; display: grid; grid-template-columns: 44px 1fr; column-gap: 4px; align-items: start; }
+  .node { width: 44px; height: 44px; display: grid; place-items: center; position: relative; z-index: 1; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--label-3); }
+  .node.done .dot { width: 22px; height: 22px; border: 0; background: var(--done); display: grid; place-items: center; }
+  .node.now .dot { width: 22px; height: 22px; border: 0; background: var(--brand); box-shadow: 0 0 0 5px var(--brand-tint); }
+  .node.event .dot { border-radius: 4px; border-style: solid; border-color: var(--separator); background: var(--fill); }
+  .row { min-width: 0; padding: 11px 4px 13px; display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
+  .row .t { min-width: 0; }
+  .title { font: var(--t-body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { font: var(--t-footnote); color: var(--label-2); margin-top: 2px; }
+  .when { font: var(--t-footnote); color: var(--label-2); white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  li.done .title { color: var(--label-2); }
+  li.event .title { color: var(--label-2); }
+
+  /* the current chunk lifts into a card */
+  .card { min-width: 0; margin: 2px 0 10px; background: var(--surface); border-radius: var(--r-card); padding: 14px 16px 16px; box-shadow: var(--elev-float); }
+  .card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .card .title { font: var(--t-headline); }
+  .cls { display: inline-flex; align-items: center; gap: 6px; font: var(--t-footnote); color: var(--label-2); margin-top: 4px; }
+  .cls i { width: 8px; height: 8px; border-radius: 50%; background: #3E8E5A; }
+  .actions { display: flex; gap: 10px; margin-top: 14px; }
+  .btn { height: 50px; border-radius: var(--r-pill); padding: 0 22px; font: var(--t-headline); display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+         transition: transform var(--press-out) var(--ease-out), background-color var(--press-out) var(--ease-out); }
+  .btn:active, .btn.pressed { transform: scale(var(--press-scale)); transition-duration: var(--press-in); }
+  .btn-primary { flex: 1; background: var(--brand); color: var(--on-brand); }
+  .btn-secondary { background: var(--fill); color: var(--label); }
+
+  /* composer + tab bar float on a material */
+  .dock { position: absolute; left: 0; right: 0; bottom: 0; background: var(--material-bar); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-top: 0.5px solid rgba(43,33,27,.08); }
+  .composer { display: flex; gap: 8px; align-items: center; padding: 10px var(--margin) 6px; }
+  .field { flex: 1; min-height: 44px; border-radius: 22px; background: var(--surface); border: 0.5px solid var(--separator); display: flex; align-items: center; padding: 0 0 0 16px; font: var(--t-body); color: var(--label-2); text-align: left; }
+  .field > span:first-child { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .send { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--label-2); }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 2px 24px 30px; }
+  .tab { height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font: var(--t-caption2); color: var(--label-2); }
+  .tab[aria-current="page"] { color: var(--brand-text); }
+  .home-ind { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--label); }
+
+  /* first-paint choreography (step2/direction.md §Motion, event 1) */
+  .enter { animation: rise var(--enter) var(--ease-out) both; animation-delay: var(--d, 0ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(var(--y, 8px)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .enter { animation: fade 200ms ease both; animation-delay: 0ms; }
+    .btn:active, .btn.pressed { transform: none; background-color: color-mix(in srgb, currentColor 6%, transparent); }
+  }
+  @keyframes fade { from { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status" aria-hidden="true">
+    <span>9:41</span>
+    <svg width="78" height="13" viewBox="0 0 78 13"><g fill="#2B211B"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M32 3.5a9 9 0 0 1 12 0l-1.4 1.5a7 7 0 0 0-9.2 0zM34.5 6.3a5.5 5.5 0 0 1 7 0L40 7.8a3.4 3.4 0 0 0-4 0zM38 11.5l-1.6-1.7a2.3 2.3 0 0 1 3.2 0z"/><rect x="52" y="1" width="23" height="11" rx="3.5" fill="none" stroke="#2B211B" opacity=".4"/><rect x="54" y="3" width="17" height="7" rx="2"/><rect x="76" y="4.5" width="1.5" height="4" rx=".7" opacity=".4"/></g></svg>
+  </div>
+
+  <main class="scroll" id="main">
+    <header class="enter" style="--d:0ms">
+      <p class="eyebrow">Tuesday, December 15</p>
+      <h1>Tonight</h1>
+    </header>
+
+    <section class="msg enter" style="--d:40ms" aria-label="Message from Chunk">
+      <div class="avatar"><img src="../assets/mascot/chunk-head.png" alt=""></div>
+      <p class="bubble">Bio's the one that's due first. <b>Read pages 88–94</b> now and you're done by 8:30.</p>
+    </section>
+
+    <section class="plan" aria-labelledby="plan-h">
+      <div class="plan-head enter" style="--d:90ms">
+        <h2 id="plan-h">Tonight's plan</h2>
+        <span>3 left · about 1 hr 15</span>
+      </div>
+      <ol>
+        <li class="event enter" style="--d:120ms;--y:6px">
+          <div class="node event" aria-hidden="true"><span class="dot"></span></div>
+          <div class="row"><div class="t"><p class="title">Dinner</p></div><span class="when">6:00–6:45</span></div>
+        </li>
+        <li class="done enter" style="--d:150ms;--y:6px">
+          <div class="node done" aria-hidden="true"><span class="dot"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="row"><div class="t"><p class="title">Skim the chapter summary</p><p class="meta">Biology · 15 min</p></div><span class="when">Done 7:02</span></div>
+        </li>
+        <li class="now enter" style="--d:175ms;--y:10px">
+          <div class="node now" aria-hidden="true"><span class="dot"></span></div>
+          <article class="card" aria-label="Up next">
+            <div class="top"><p class="title">Read pages 88–94</p><span class="when">Now · 24 min</span></div>
+            <p class="cls"><i></i>Biology · Chapter 4 notes, chunk 2 of 5</p>
+            <div class="actions">
+              <button class="btn btn-primary" type="button">Start</button>
+              <button class="btn btn-secondary" type="button" aria-label="Later: move this chunk">Later</button>
+            </div>
+          </article>
+        </li>
+        <li class="enter" style="--d:200ms;--y:6px">
+          <div class="node" aria-hidden="true"><span class="dot"></span></div>
+          <div class="row"><div class="t"><p class="title">Questions 1–8</p><p class="meta">Algebra II · Problem set 7 · 30 min</p></div><span class="when">About 7:45</span></div>
+        </li>
+        <li class="enter" style="--d:220ms;--y:6px">
+          <div class="node" aria-hidden="true"><span class="dot"></span></div>
+          <div class="row"><div class="t"><p class="title">Pick three quotes</p><p class="meta">English Lit · Gatsby essay · 20 min</p></div><span class="when">Before 8:30</span></div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="Add and navigate">
+    <div class="composer">
+      <button class="field" type="button" aria-label="Tell Chunk what’s due"><span>Tell Chunk what’s due…</span>
+        <span class="send" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-current="page" aria-selected="true"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M16.5 3.2A9 9 0 1 0 22.8 14 7 7 0 0 1 16.5 3.2z" fill="currentColor"/></svg>Tonight</button>
+      <button class="tab" role="tab" aria-selected="false"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M4 7.5h18M4 12.5h18M4 17.5h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Work</button>
+      <button class="tab" role="tab" aria-selected="false"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><circle cx="13" cy="8" r="4.2" fill="currentColor"/><path d="M4.5 21a8.5 8.5 0 0 1 17 0z" fill="currentColor"/></svg>You</button>
+    </div>
+    <span class="home-ind" aria-hidden="true"></span>
+  </nav>
+</div>
+<script>
+  // Press state on press-in (touch and mouse), released fast. Mirrors haptics firing on press-in in the app.
+  document.querySelectorAll('.btn').forEach((b) => {
+    const on = () => b.classList.add('pressed'), off = () => b.classList.remove('pressed');
+    b.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'pointercancel'].forEach((e) => b.addEventListener(e, off));
+  });
+</script>
+</body>
+</html>
