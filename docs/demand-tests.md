@@ -69,3 +69,7 @@ assignment" as the main video format; it can still be a follow-up video.
 
 Count per video: views, CHUNK comments, page visits, waitlist joins. Joins and
 assignments cut on the page are the result; comments alone are not demand.
+
+**Style (Shreyas, 24 Dec):** fully animated, no AI-generated characters and
+Shreyas not on camera yet. It should feel organic, not like an ad. Posted
+organically, no paid ads.
