@@ -1624,3 +1624,32 @@ Tooling: gstack (github.com/garrytan/gstack, v1.114.1.0, core + design packs)
 installed into `~/.claude/skills` of this cloud container at Shreyas's
 request. It is not in the repo, so a fresh container must reinstall it:
 `git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup --yes --pack core,design`.
+
+## 2026-12-24 — Logs, free plan limit, and the assignment-cutting onboarding screen
+
+Shreyas delegated the first two ("come up with something reasonable",
+"brainstorm and come up with it") and approved the third. Not built yet.
+
+- **Logs pay for finished chunks, not minutes run.** Finishing a chunk pays its
+  planned length: a 25-minute chunk pays 25 logs. Finishing early pays in full,
+  running over pays nothing extra, and leaving early pays nothing until the
+  chunk is finished. The timer must have run for at least a third of the
+  planned time, so tapping straight through earns nothing. **Supersedes** the
+  30 Sep rule of 1 log per minute the timer runs, banked even when unfinished,
+  which broke `chunk-points-system.md` ("never award points for minutes
+  spent"). Existing balances are kept.
+- **The paywall can be skipped. Free is 3 assignments at a time**, Pro is
+  unlimited. Finishing or deleting an assignment opens the slot. The timer,
+  re-planning, events, logs and streak are the same on both plans. The limit is
+  stated on the paywall and on the add screen before the student hits it. If
+  Pro ends, existing assignments stay and only adding is limited. The number 3
+  is provisional until market research and real use.
+- **Paywall copy lists only this difference** until AI features exist.
+  **Supersedes** "Unlimited chunking and re-plans", "Quizzes, flashcards and
+  audio recaps" and "Syllabus scanning".
+- **One onboarding screen returns before the paywall:** the student enters a
+  real assignment and sees it cut up. **Supersedes** the 29 Sep removal of
+  2.14/2.15, as one screen instead of two.
+
+**Order of work (Shreyas):** check whether the app is worth building with
+gstack, then market research. Screen building waits on that.
