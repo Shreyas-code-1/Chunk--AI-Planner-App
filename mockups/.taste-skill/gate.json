@@ -1,0 +1,36 @@
+{
+ "start": "2026-12-15T04:31:27.440Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 0,
+ "status": "active",
+ "history": [
+  {
+   "at": "2026-12-15T04:35:17.873Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "block",
+   "reason": "a build is active in /home/user/Chunk--AI-Planner-App/mockups, but no page was found in /home/user/Chunk--AI-Planner-App/mockups, so nothing was checked. If you",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T04:35:20.380Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no page was found in /home/user/Chunk--AI-Planner-App/mockups; told once, stop allowed",
+   "stopHookActive": true
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "/home/user/Chunk--AI-Planner-App/mockups",
+  "kind": "software",
+  "start": "2026-12-15T04:31:27.440Z",
+  "by": "start.mjs"
+ },
+ "setupTold": true,
+ "session": "29152c13-484b-5eb6-80fe-2429f7520896",
+ "at": "2026-12-15T04:35:17.873Z"
+}

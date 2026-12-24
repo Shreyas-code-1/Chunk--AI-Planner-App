@@ -41,3 +41,4 @@ starts. Stand-ins, logged as substitutes, never as the MCP:
 | 27 | 2 | Tonight | Write `tokens.css`, `step2/hero-tonight.html`; copy 5 mascot poses + head crop into `assets/mascot` | Hero prototype, light |
 | 28 | 2 | Tonight | chrome-devtools (substitute: Playwright @2x, 390 + 430) | 0 errors, 0 targets <44; fixed wrapped composer placeholder + inactive tab contrast |
 | 29 | 2 | all | Write `step2/direction.md` | Palette, type, space, motion, components, screen list |
+| 30 | setup | — | Bash: `npx skills add` (taste-skill design-taste-frontend, emilkowalski/skills), `npx impeccable install --providers=codex`, shadcn MCP config | 25 skills in `.agents/skills/`, `.agents/mcp.json`; shadcn MCP 1.0.0 answered with 7 tools (stdio check, not loaded in this session) |
