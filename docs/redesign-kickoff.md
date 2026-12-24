@@ -33,3 +33,20 @@ superseded rule ("design is final; board.html is the source of truth").
 ## `/advisor`
 Not available as a skill in the cloud sessions so far. If it is a Claude Code
 command in the user's client, the user runs it; the assistant can't invoke it.
+
+## Direction A — proposed 2026-12-24, awaiting Shreyas's approval
+
+Mockup: `design/redesign/direction-a.png` (sample content, not app data).
+Research: `docs/research_notes/Student planner app design patterns/`.
+
+- **Remember:** big work feels small.
+- **Signature:** the log. An assignment is a log cut into pieces; piece width
+  is its minutes, and finished pieces drop to a stump. Used on Today, Focus,
+  Chunk Complete, the cutting screen and Progress.
+- **Type:** Paytone One for display, Onest 500/700 for the rest. Replaces
+  Baloo 2 and Nunito.
+- **Colour:** existing palette values. Dark ink text on orange instead of
+  white. The beaver without outlines never sits on orange.
+- **Layout:** full-width bands and plain rows instead of stacked cards.
+- **Open for approval:** merge Home and Today into one Today tab; use the
+  mascot props' blue for calendar events only.
