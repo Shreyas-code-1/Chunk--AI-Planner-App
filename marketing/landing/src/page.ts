@@ -71,13 +71,11 @@ function show(title: string, sample: boolean) {
   const biggest = Math.max(...pieces.map((p) => p.minutes));
   $('sample').textContent = sample ? 'Example: a 5-page essay due in 5 days' : title;
   $('resultTitle').textContent = pieces.length === 1 ? 'That one’s small enough already.' : `Now it’s ${pieces.length} pieces.`;
-  $('rows').className = sample ? 'rows' : 'rows cut';
   $('rows').replaceChildren(
     ...pieces.map((piece, i) => {
       const row = document.createElement('li');
       if (i === 0) row.className = 'first';
-      row.style.setProperty('--i', String(i));
-      row.style.setProperty('--w', `${64 + (36 * piece.minutes) / biggest}%`);
+      row.style.setProperty('--w', `${60 + (40 * piece.minutes) / biggest}%`);
       const log = document.createElement('div');
       log.className = 'log';
       const minutes = document.createElement('small');
@@ -90,10 +88,34 @@ function show(title: string, sample: boolean) {
     }),
   );
   const tonight = pieces.filter((p) => p.planDate === today).length;
+  $('tonightMinutes').textContent = `${pieces[0].minutes} minutes`;
   $('tonight').textContent =
-    pieces.length === 1 ? `${pieces[0].minutes} minutes and it’s done.`
-    : tonight === 1 ? `Tonight is only the first one: ${pieces[0].minutes} minutes.`
-    : `${tonight} of them are tonight. Start with ${pieces[0].minutes} minutes.`;
+    pieces.length === 1 ? 'and it’s done.'
+    : tonight === 1 ? 'That’s all for tonight.'
+    : `to start, then ${tonight - 1} more tonight.`;
+}
+
+/** The page's one animation: the assignment is a whole log, he bites, it comes apart. */
+function playCut(title: string) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const easing = 'cubic-bezier(.16,1,.3,1)';
+  const whole = $('whole');
+  whole.textContent = title;
+  document.querySelectorAll('.pile, .pile *').forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+  whole.animate(
+    [
+      { opacity: 1, transform: 'none' }, { opacity: 1, transform: 'translateX(-6px)', offset: 0.62 },
+      { opacity: 1, transform: 'translateX(6px)', offset: 0.7 }, { opacity: 1, transform: 'translateX(-6px)', offset: 0.78 },
+      { opacity: 1, transform: 'none', offset: 0.86 }, { opacity: 0, transform: 'none' },
+    ],
+    { duration: 900 },
+  );
+  [...$('rows').children].forEach((row, i) =>
+    row.animate(
+      [{ opacity: 0, transform: `translateY(${-i * 40}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 600, delay: 780 + i * 60, easing, fill: 'backwards' },
+    ),
+  );
 }
 
 $('cutter').addEventListener('submit', (e) => {
@@ -101,6 +123,7 @@ $('cutter').addEventListener('submit', (e) => {
   const title = $('title').value.trim();
   if (!title) return $('title').focus();
   show(title, false);
+  playCut(title);
   $('result').focus({ preventScroll: true });
   $('result').scrollIntoView();
   count('cut');
@@ -113,6 +136,7 @@ for (let m = 0; m < 12; m++)
 for (let y = now.getFullYear(); y >= now.getFullYear() - 90; y--) $<HTMLSelectElement>('byear').add(new Option(String(y), String(y)));
 
 function finish(title: string, text: string, canLeave = false) {
+  $('doneArt').hidden = !canLeave && live;
   $('age').hidden = true;
   $('signup').hidden = true;
   $('doneTitle').textContent = title;
@@ -144,9 +168,11 @@ $('signup').addEventListener('submit', async (e) => {
   e.preventDefault();
   const email = $('email').value.trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    $('email').setAttribute('aria-invalid', 'true');
     $('err').textContent = 'Check your email address. It should look like name@example.com.';
     return $('email').focus();
   }
+  $('email').removeAttribute('aria-invalid');
   if (!$('grade').value) {
     $('err').textContent = 'Pick your grade.';
     return $('grade').focus();
@@ -187,3 +213,10 @@ document.querySelectorAll<HTMLInputElement>('input[name=plan]').forEach((el) => 
 
 show('5-page essay', true);
 count('visit');
+
+// The log they walk on sits under their feet, whatever the heading above wraps to.
+const ground = () => {
+  const art = document.querySelector<HTMLElement>('.does img')!;
+  $('ground').style.top = `${art.offsetTop + art.offsetHeight - 12}px`;
+};
+new ResizeObserver(ground).observe(document.querySelector('.does')!);

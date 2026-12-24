@@ -36,7 +36,7 @@ const build = (args, env = {}) => execFileSync('node', [path.join(__dirname, 'bu
     assert.equal(await a.page.textContent('#headline'), 'Stop starting at 11 pm.');
     await a.page.fill('#title', '<img src=x onerror=alert(1)> bio lab');
     await a.page.click('#cutter button'); await a.page.click('#cutter button');
-    assert.equal(await a.page.locator('#result img').count(), 0, 'typed text became markup');
+    assert.equal(await a.page.locator('#result [onerror]').count(), 0, 'typed text became markup');
     assert.match(await a.page.textContent('#rows'), /Write the method/);
     assert(!JSON.stringify(a.calls).includes('bio lab'), 'the assignment left the device');
     await a.page.check('#p2', { force: true });

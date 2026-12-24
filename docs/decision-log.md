@@ -1721,3 +1721,14 @@ removed. Shreyas made one sheet of five poses in ChatGPT from the main mascot:
 `worried`. For another pose, attach the main mascot and ask for the same outline,
 colours and proportions. Each pose is about 430 px wide: enough for the page, but
 full-screen use needs a larger original.
+
+## 24 Dec: landing page redesigned with the gstack design skills
+
+Supersedes the first landing page layout. Not live: it waits for approval.
+
+- The first screen is the beaver at large size beside the form. The orange ends in a bitten edge.
+- The one animation is the cut: the typed assignment shows as a whole log, then splits into pieces. This replaces the chewing loop in the hero. It is off when the device asks for reduced motion.
+- The pieces are drawn as logs whose length follows their minutes. "20 minutes, that's all for tonight" is the big number beside them.
+- All five new poses are used. No old poses.
+- Privacy is three short columns. The design checker still asks for fewer words there; we keep them because people should be told what is saved.
+- Dark focus rings on light and orange bands (the blue ring was 1.78:1 on orange), light ones on the dark band.

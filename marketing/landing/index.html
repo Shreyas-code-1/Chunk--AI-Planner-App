@@ -7,77 +7,123 @@
 <meta name="claude:search" content="Landing page for Chunk, a student homework planner app that is in progress. A visitor types an assignment, sees it cut into small timed pieces across the days before it is due, says which price they would pick, and joins a waitlist. Orange and cream, with a cartoon beaver chewing a log.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FA7814">
+<link rel="icon" href="@@mascot/10-chunk-working:64@@">
 <meta property="og:title" content="Chunk cuts up your homework">
 <meta property="og:description" content="Type one assignment and see it in small pieces. The app is in progress, not out yet.">
 <style>
 /*FONTS*/
-:root{color-scheme:light;--orange:#FA7814;--ink:#3A2A20;--cream:#FFFBF5;--amber:#FBE3C4;--bark:#7A4526;--line:#2A1712;--soft:#6A5648}
+:root{color-scheme:light;--orange:#FA7814;--ink:#3A2A20;--cream:#FFFBF5;--amber:#FBE3C4;--bark:#7A4526;--grain:#5B301D;--line:#2A1712;--soft:#6A5648;--ring:var(--line);--edge:max(20px,calc((100vw - 1120px)/2));--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Paytone One",system-ui,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,6.2vw,72px)}h2{font-size:clamp(29px,4vw,46px)}h3{font-size:22px}
+html{overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;text-wrap:pretty}
+h1,h2,h3{font-family:"Paytone One",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,88px);line-height:1.02}h2{font-size:clamp(32px,4.6vw,56px)}h3{font-size:24px}
 p{margin:0;max-width:62ch}
-.band{padding:clamp(40px,6vw,84px) max(20px,calc((100vw - 1080px)/2))}
-.hero{background:var(--orange);padding-top:18px}
-.notice{font-weight:700;margin-bottom:26px}
-.top{display:grid;grid-template-columns:1.05fr 1fr;gap:12px 48px;align-items:center}
-.top img{width:100%;max-width:520px;justify-self:center;grid-row:span 2;transform-origin:45% 100%}
-.top p{font-size:19px;margin-top:12px}
+a{color:inherit}
+.skip{position:absolute;left:20px;top:12px;z-index:2;background:var(--cream);padding:12px 16px;transform:translateY(-200%)}.skip:focus{transform:none}
+.band{padding:clamp(56px,8vw,112px) var(--edge)}
+.small{font-size:16px}
+
+.hero{position:relative;background:var(--orange);padding:0 var(--edge) 88px;min-height:min(100dvh,960px);display:grid;grid-template-rows:auto 1fr}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;font-weight:700}
+nav b{font:400 28px "Paytone One",system-ui,sans-serif}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 48px;align-content:center}
+.intro{align-self:end}.top form{align-self:start}
+.intro p{font-size:20px;margin-top:16px}
+.top img{width:112%;max-width:none;grid-row:span 2;grid-column:2;align-self:center;transform-origin:45% 100%}
+.bite{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:40px;display:block}
+
 form{display:grid;gap:16px}
-label,legend{font-weight:700;display:block;margin-bottom:6px;padding:0}
+label,legend{font-weight:700;display:block;margin-bottom:8px;padding:0}
 fieldset{border:0;margin:0;padding:0}
-input:not([type=radio]),select{width:100%;height:52px;border:3px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink);font:500 17px Onest,system-ui,sans-serif;padding:0 14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input:not([type=radio]),select{width:100%;height:52px;border:3px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink);font:500 17px Onest,system-ui,sans-serif;padding:0 12px}
+[aria-invalid=true]{border-color:#FFC9A3!important}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .chips{display:flex;gap:8px}
-.chips label{flex:1;margin:0;text-align:center;border:3px solid var(--line);border-radius:10px;background:var(--cream);line-height:44px;cursor:pointer;position:relative}
+.chips label{flex:1;margin:0;text-align:center;border:3px solid var(--line);border-radius:12px;background:var(--cream);line-height:44px;cursor:pointer;position:relative}
 .chips input,.picks input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;width:100%;height:100%}
 .chips label:has(:checked){background:var(--line);color:var(--cream)}
-button{height:58px;border:0;border-radius:10px;background:var(--line);color:var(--cream);font:400 20px "Paytone One",system-ui,sans-serif;cursor:pointer;padding:0 24px}
-.cta{display:inline-block;margin-top:22px;border-radius:10px;background:var(--line);color:var(--cream);font:400 20px/58px "Paytone One",system-ui,sans-serif;padding:0 24px;text-decoration:none}
+button,.cta{min-height:52px;border:0;border-radius:12px;background:var(--line);color:var(--cream);font:400 20px "Paytone One",system-ui,sans-serif;cursor:pointer;padding:0 24px;transition:transform .12s var(--out),background-color .12s}
+.cta{display:inline-grid;place-items:center;text-decoration:none}
 button.go{background:var(--orange);color:var(--line)}
-button.link{background:none;color:inherit;height:44px;padding:0;font:700 17px Onest,system-ui,sans-serif;text-decoration:underline;text-align:left}
-:is(input,select,button,summary,a):focus-visible,label:has(:focus-visible){outline:4px solid #0B6FE0;outline-offset:3px}
-.err{font-weight:700;color:#A3150B}.dark .err{color:#FFC9A3}
-.err:empty{display:none}
-#result{scroll-margin-top:12px}
-.sample{font-weight:700;color:var(--soft);margin-bottom:8px}
-.rows{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
-.rows li{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:14px;align-items:center;font-weight:700}
-.log{position:relative;min-height:70px;width:var(--w);border:4px solid var(--line);border-radius:22px/50%;background:var(--bark);color:#FFF6E6;padding:9px 44px 9px 20px;line-height:1.3}
-.log::after{content:"";position:absolute;right:-4px;top:-4px;bottom:-4px;width:34px;border:4px solid var(--line);border-radius:50%;background:radial-gradient(ellipse,#F6CE94 0 24%,#D99A55 25% 32%,#F6CE94 33% 54%,#D99A55 55% 62%,#F6CE94 63%)}
-.log small{display:block;font-size:15px;color:var(--amber)}
+button.link{background:none;color:inherit;min-height:44px;padding:0;font:700 17px Onest,system-ui,sans-serif;text-decoration:underline;text-align:left}
+button:active,.cta:active,.chips label:active,.picks label:active{transform:scale(.98)}
+button:disabled{background:#A89485;color:var(--line);cursor:not-allowed}
+@media(hover:hover) and (pointer:fine){button:hover,.cta:hover{background:#4A2C20}button.go:hover{background:#FF9440}button.link:hover{background:none}.picks label:hover{border-color:var(--amber)}}
+:is(input,select,button,summary,a):focus-visible,label:has(:focus-visible){outline:4px solid var(--ring);outline-offset:4px}
+.err{font-weight:700;color:#FFC9A3}.err:empty{display:none}
+
+#result{scroll-margin-top:0;outline:0}
+.sample{font-weight:700;color:var(--soft);margin-bottom:8px;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:48px;align-items:end;margin-top:40px}
+.pile{position:relative}
+.rows{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:16px;align-items:center;font-weight:700}
+.log{position:relative;min-height:76px;width:var(--w);border:4px solid var(--line);border-radius:22px/50%;background:linear-gradient(var(--grain),var(--grain)) 34% 100%/42% 4px no-repeat content-box,var(--bark);color:#FFF6E6;padding:12px 48px 12px 20px;line-height:1.25;font-size:18px}
+.log::after{content:"";position:absolute;right:-4px;top:-4px;bottom:-4px;width:36px;border:4px solid var(--line);border-radius:50%;background:radial-gradient(ellipse,#F6CE94 0 24%,#D99A55 25% 32%,#F6CE94 33% 54%,#D99A55 55% 62%,#F6CE94 63%)}
+.log small{display:block;font-size:16px;color:var(--amber)}
 .first .log{background:var(--orange);color:var(--line)}.first .log small{color:var(--line)}
-.tonight{margin-top:26px;font-size:19px}
+.whole{border-radius:32px/50%;position:absolute;top:0;left:0;width:calc(100% - 112px);height:168px;display:grid;align-items:center;font:400 clamp(24px,3.4vw,40px)/1.1 "Paytone One",system-ui,sans-serif;opacity:0;pointer-events:none;overflow-wrap:anywhere}
+.whole::after{width:64px}
+.tonight img{width:224px;display:block;margin:0 0 12px}
+.tonight strong{display:block;font:400 48px/1.05 "Paytone One",system-ui,sans-serif}
+.tonight p{font-size:20px;margin:8px 0 24px}
+
 .amber{background:var(--amber)}
-.does{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:30px}
-.does img{height:190px;display:block;margin-bottom:14px}
-.dark{background:var(--line);color:var(--cream)}
-.join{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;align-items:start}
+.walk{position:relative;padding-bottom:0}
+.does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin-top:48px}
+.does div{display:grid;grid-template-rows:264px auto;align-items:end}
+.does img{height:264px;max-width:none;position:relative;z-index:1;margin-bottom:-8px}
+.does section{padding:84px 0 clamp(56px,8vw,112px);align-self:start}
+.does p{margin-top:8px}
+.ground{position:absolute;left:0;right:0;height:52px;border-block:4px solid var(--line);background:linear-gradient(var(--grain),var(--grain)) 12% 12px/26% 4px no-repeat,linear-gradient(var(--grain),var(--grain)) 62% 28px/30% 4px no-repeat,var(--bark)}
+
+.dark{background:var(--line);color:var(--cream);--ring:var(--amber)}
+.join{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;align-items:start}
 .join p{margin-top:12px}
-.picks{display:grid;gap:10px}
-.picks label{position:relative;margin:0;border:3px solid #7A6A5E;border-radius:10px;padding:13px 16px;cursor:pointer}
+.picks{display:grid;gap:12px}
+.picks label{position:relative;margin:0;border:3px solid #8A7768;border-radius:12px;padding:16px;cursor:pointer;font-size:20px}
 .picks label:has(:checked){background:var(--amber);color:var(--line);border-color:var(--amber)}
-.picks span{display:block;font-weight:500}
-.dark :is(input:not([type=radio]),select){border-color:var(--cream)}
+.picks span{display:block;font-weight:500;font-size:17px}
+.ask{margin-top:32px}
 .trap{position:absolute;left:-9999px}
-details{border-bottom:3px solid var(--amber);padding:4px 0}
-summary{font-weight:700;font-size:19px;padding:12px 0;cursor:pointer}
-details p{padding-bottom:14px}
-.faq{margin-top:20px}
-footer{padding:28px max(20px,calc((100vw - 1080px)/2)) 40px;color:var(--soft)}
-@keyframes chew{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.4deg) scaleY(.97)}}
-@keyframes drop{from{transform:translateY(-24px);opacity:0}}
-@media(prefers-reduced-motion:no-preference){.top img{animation:chew .8s ease-in-out infinite}.top img{animation-iteration-count:6}.cut li{animation:drop .35s backwards;animation-delay:calc(var(--i)*70ms)}html{scroll-behavior:smooth}}
-@media(max-width:720px){.notice{margin-bottom:16px;font-size:15px}.top{grid-template-columns:1fr}.top img{grid-row:auto;max-width:215px;margin:-4px 0}.top p{font-size:17px;margin-top:8px}.join,.does{grid-template-columns:1fr}.does div{display:grid;grid-template-columns:120px 1fr;column-gap:16px}.does img{height:auto;width:120px;grid-row:span 2;margin:0}.does p{margin-top:4px}.rows li{grid-template-columns:minmax(0,1fr) 78px;gap:8px;font-size:16px}.chips label{font-size:16px}}
+#done{outline:0}#done img{width:240px;display:block;margin-bottom:16px}
+
+.qa{display:grid;grid-template-columns:320px minmax(0,1fr);gap:48px;align-items:start}
+.qa img{width:264px;display:block;margin-top:24px}
+details{border-bottom:3px solid var(--amber)}
+summary{font:400 22px/1.25 "Paytone One",system-ui,sans-serif;padding:20px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1;transition:transform .2s var(--out)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:20px}
+.privacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:32px}
+.privacy p{margin-top:8px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:32px var(--edge) 48px;background:var(--orange);font-weight:700}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:820px){
+.hero{min-height:0;padding-bottom:64px}.bite{width:1440px}.log{background:var(--bark)}nav{min-height:56px;font-size:16px}nav b{font-size:24px}
+.top{grid-template-columns:minmax(0,1fr);gap:0}.top img{grid-row:auto;grid-column:auto;width:240px;justify-self:end;margin:-24px -8px 0 0}.intro p{font-size:18px;margin-top:8px}
+.split,.join,.qa,.privacy{grid-template-columns:minmax(0,1fr)}
+.rows li{grid-template-columns:minmax(0,1fr) 80px;gap:8px;font-size:16px}.log{font-size:17px}.whole{width:calc(100% - 88px)}
+.tonight{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 16px;align-items:center}.tonight img{width:120px;margin:0}.tonight strong{font-size:34px}.tonight p{margin:4px 0 0}.tonight .cta{grid-column:1/-1;margin-top:20px}
+.walk{padding-bottom:56px}.ground{display:none}.does{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:32px}
+.does div{grid-template:auto/136px minmax(0,1fr);gap:16px;align-items:center}.does div:nth-child(2){grid-template-columns:minmax(0,1fr) 152px}.does div:nth-child(2) img{order:1}
+.does img{height:auto;width:100%;margin:0}.does section{padding:0;align-self:center}
+.qa{gap:24px}.qa>div:first-child{display:flex;align-items:end;justify-content:space-between}.qa img{width:128px;margin:0}
+}
+@media(max-width:359px){.hero .two{grid-template-columns:minmax(0,1fr)}.top img{margin-top:0;width:200px}}
 </style>
 </head>
 <body>
-<header class="band hero">
-  <p class="notice">Chunk is an app in progress. It’s not out yet.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <nav aria-label="Page"><b>Chunk</b><span>In progress, not out yet</span></nav>
   <div class="top">
-    <div><h1 id="headline">Big work feels small.</h1><p>Type one assignment. See it cut into pieces, with the first one ready for tonight.</p></div>
-    <img alt="Chunk the beaver chewing through a log" src="@@mascot/10-chunk-working:640@@">
+    <div class="intro"><h1 id="headline">Big work feels small.</h1><p>Type one assignment. Get the pieces, starting with tonight’s.</p></div>
+    <img id="chew" alt="Chunk the beaver chewing through a log" src="@@mascot/10-chunk-working:760@@">
     <form id="cutter">
       <div><label for="title">What’s the assignment?</label><input id="title" maxlength="80" placeholder="5-page history essay" autocomplete="off" required></div>
       <div class="two">
@@ -89,63 +135,70 @@ footer{padding:28px max(20px,calc((100vw - 1080px)/2)) 40px;color:var(--soft)}
       <button>Cut it up</button>
     </form>
   </div>
+  <svg class="bite" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFFBF5" d="M0 40V22L46 9 83 25 131 4 170 20 226 12 262 29 318 7 371 22 409 11 468 31 521 14 560 24 617 3 664 21 702 13 759 28 811 8 853 23 912 10 949 27 1004 12 1046 21 1103 5 1151 26 1190 13 1249 24 1297 8 1339 28 1392 11 1440 23V40Z"/></svg>
 </header>
-<main>
+<main id="main">
 <section class="band" id="result" tabindex="-1" aria-live="polite">
   <p class="sample" id="sample">Example: a 5-page essay due in 5 days</p>
   <h2 id="resultTitle"></h2>
-  <ol class="rows" id="rows"></ol>
-  <p class="tonight" id="tonight"></p>
-  <a class="cta" href="#join">I want this as an app</a>
-</section>
-<section class="band amber">
-  <h2>The app keeps the plan going</h2>
-  <div class="does">
-    <div><img alt="" src="@@mascot-v2/timer:400@@"><h3>One piece at a time</h3><p>Press start and a timer runs for that piece only.</p></div>
-    <div><img alt="" src="@@mascot-v2/week:480@@"><h3>It works around your week</h3><p>Add practice, work or a game, and pieces go in the time that’s left.</p></div>
-    <div><img alt="" src="@@mascot-v2/carry:400@@"><h3>Miss a day and it moves</h3><p>What you didn’t get to goes into the days before it’s due.</p></div>
+  <div class="split">
+    <div class="pile"><ol class="rows" id="rows"></ol><div class="log whole" id="whole" aria-hidden="true"></div></div>
+    <div class="tonight"><img alt="" src="@@mascot-v2/timer:448@@"><div><strong id="tonightMinutes"></strong><p id="tonight"></p></div><a class="cta" href="#join">I want this as an app</a></div>
   </div>
+</section>
+<section class="band amber walk">
+  <h2>Then the app keeps it going</h2>
+  <div class="does">
+    <div><img alt="" src="@@mascot-v2/cheer:480@@"><section><h3>One piece at a time</h3><p>Press start. A timer runs for that piece only.</p></section></div>
+    <div><img alt="" src="@@mascot-v2/week:560@@"><section><h3>It works around your week</h3><p>Add practice or work. Pieces go in the time that’s left.</p></section></div>
+    <div><img alt="" src="@@mascot-v2/carry:480@@"><section><h3>Miss a day and it moves</h3><p>What you didn’t get to goes into the days that are left.</p></section></div>
+  </div>
+  <div class="ground" id="ground" aria-hidden="true"></div>
 </section>
 <section class="band dark" id="join">
   <div class="join">
-    <div><h2>Want it when it’s ready?</h2><p>Leave your email and you’ll get one message when the app is out. There’s no date yet.</p>
-    <fieldset style="margin-top:26px"><legend>Which would you pick?</legend><div class="picks">
+    <div><h2>Want it when it’s ready?</h2><p>You’ll get one email when the app is out. There’s no date yet.</p>
+    <fieldset class="ask"><legend>Which would you pick?</legend><div class="picks">
       <label><input type="radio" name="plan" id="p1" value="free">Free<span>3 active assignments at a time</span></label>
       <label><input type="radio" name="plan" id="p2" value="pro">Pro, $44.99 a year<span>As many assignments as you want</span></label></div>
-      <p style="font-size:15px">Just asking. Nothing to pay here, and the price could change.</p></fieldset></div>
+      <p class="small">Just asking. You can’t pay here, and the price could change.</p></fieldset></div>
     <div>
       <form id="age"><fieldset><legend>When were you born?</legend><div class="two">
         <select id="bmonth" aria-label="Birth month" required><option value="">Month</option></select>
         <select id="byear" aria-label="Birth year" required><option value="">Year</option></select></div></fieldset>
-        <button class="go">Next</button><p style="font-size:15px;margin:0">Checked on your device. We don’t save it.</p></form>
+        <button class="go">Next</button><p class="small">Checked on your device. We don’t save it.</p></form>
       <form id="signup" hidden novalidate>
-        <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required></div>
-        <div><label for="grade">What grade are you in?</label><select id="grade" required><option value="">Pick one</option><option value="9">9th</option><option value="10">10th</option><option value="11">11th</option><option value="12">12th</option><option value="college">College</option><option value="parent">I’m a parent</option><option value="other">Something else</option></select></div>
+        <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="err" required></div>
+        <div><label for="grade">What grade are you in?</label><select id="grade" aria-describedby="err" required><option value="">Pick one</option><option value="9">9th</option><option value="10">10th</option><option value="11">11th</option><option value="12">12th</option><option value="college">College</option><option value="parent">I’m a parent</option><option value="other">Something else</option></select></div>
         <div class="trap" aria-hidden="true"><label for="site">Leave this empty</label><input id="site" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="err" role="alert"></p>
         <button class="go" id="joinBtn">Tell me when it’s out</button>
-        <p style="font-size:15px;margin:0">We save your email, your grade and the plan you picked. <a href="#privacy" style="color:inherit">Privacy</a></p></form>
-      <div id="done" hidden tabindex="-1"><h3 id="doneTitle"></h3><p id="doneText"></p><button class="link" id="leave" type="button" hidden>Take me off the list</button></div>
+        <p class="small">We save your email, grade and pick. <a href="#privacy">Privacy</a></p></form>
+      <div id="done" hidden tabindex="-1"><img id="doneArt" alt="" src="@@mascot-v2/cheer:480@@"><h3 id="doneTitle"></h3><p id="doneText"></p><button class="link" id="leave" type="button" hidden>Take me off the list</button></div>
     </div>
   </div>
 </section>
 <section class="band">
-  <h2>Questions</h2>
-  <div class="faq">
+  <div class="qa">
+  <div><h2>Questions</h2><img alt="" src="@@mascot-v2/worried:528@@"></div>
+  <div>
     <details><summary>Will it do my homework for me?</summary><p>No. You do the work, one piece at a time.</p></details>
     <details><summary>Can’t I just ask ChatGPT to break it down?</summary><p>You can, and it will give you a list. Chunk puts the pieces on days, times each one, and moves them when you miss a day.</p></details>
     <details><summary>Is it for Android?</summary><p>It’s being built for iPhone first.</p></details>
-    <details><summary>Is this page the app?</summary><p>No. This page uses the app’s way of picking sizes and days. The step names here are standard ones for each kind of assignment, and the app doesn’t write step names yet.</p></details>
+    <details><summary>Is this page the app?</summary><p>No. It picks sizes and days the way the app does. The step names are standard ones for each kind of assignment, and the app doesn’t write step names yet.</p></details>
+  </div>
   </div>
 </section>
 <section class="band amber" id="privacy">
   <h2>Privacy</h2>
-  <p style="margin-top:14px">The assignment you type stays on your device. If you join the list, we save your email, your grade, the plan you picked, which headline you saw and which app you came from. We use your email only to tell you about Chunk. We don’t sell it or share it for ads. Our database is hosted by Supabase.</p>
-  <p style="margin-top:12px">We also count visits, cuts, picks and joins as totals, with nothing about who did it. Your browser remembers that you were counted, so it happens once. You need to be 13 or older to join.</p>
-  <p style="margin-top:12px">To be removed, use the button you see after joining, or write to <strong id="contact"></strong>.</p>
+  <div class="privacy">
+    <div><h3>What we save</h3><p>Only if you join: your email, your grade, the plan you picked, which headline you saw and which app you came from. It’s stored with Supabase. We use your email only to tell you about Chunk, and we don’t sell it or share it for ads.</p></div>
+    <div><h3>What we don’t</h3><p>Your assignment and birthday stay on your device. We count visits, cuts, picks and joins as totals, with nothing about who did it. Your browser remembers that you were counted.</p></div>
+    <div><h3>How to leave</h3><p>Press “Take me off the list” after joining, or write to <strong id="contact" style="overflow-wrap:anywhere"></strong>. You need to be 13 or older to join.</p></div>
+  </div>
 </section>
 </main>
-<footer>Chunk is in progress and not out yet.</footer>
+<footer><span>Chunk is in progress and not out yet.</span><a href="#privacy">Privacy</a></footer>
 <script>/*SCRIPT*/</script>
 </body>
 </html>
