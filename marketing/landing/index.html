@@ -51,7 +51,7 @@ button.link{background:none;color:inherit;height:44px;padding:0;font:700 17px On
 .tonight{margin-top:26px;font-size:19px}
 .amber{background:var(--amber)}
 .does{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:30px}
-.does img{height:150px;display:block;margin-bottom:14px}
+.does img{height:190px;display:block;margin-bottom:14px}
 .dark{background:var(--line);color:var(--cream)}
 .join{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;align-items:start}
 .join p{margin-top:12px}
@@ -69,7 +69,7 @@ footer{padding:28px max(20px,calc((100vw - 1080px)/2)) 40px;color:var(--soft)}
 @keyframes chew{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.4deg) scaleY(.97)}}
 @keyframes drop{from{transform:translateY(-24px);opacity:0}}
 @media(prefers-reduced-motion:no-preference){.top img{animation:chew .8s ease-in-out infinite}.top img{animation-iteration-count:6}.cut li{animation:drop .35s backwards;animation-delay:calc(var(--i)*70ms)}html{scroll-behavior:smooth}}
-@media(max-width:720px){.notice{margin-bottom:16px;font-size:15px}.top{grid-template-columns:1fr}.top img{grid-row:auto;max-width:215px;margin:-4px 0}.top p{font-size:17px;margin-top:8px}.join,.does{grid-template-columns:1fr}.does div{display:grid;grid-template-columns:92px 1fr;column-gap:18px}.does img{height:auto;width:92px;grid-row:span 2;margin:0}.does p{margin-top:4px}.rows li{grid-template-columns:minmax(0,1fr) 78px;gap:8px;font-size:16px}.chips label{font-size:16px}}
+@media(max-width:720px){.notice{margin-bottom:16px;font-size:15px}.top{grid-template-columns:1fr}.top img{grid-row:auto;max-width:215px;margin:-4px 0}.top p{font-size:17px;margin-top:8px}.join,.does{grid-template-columns:1fr}.does div{display:grid;grid-template-columns:120px 1fr;column-gap:16px}.does img{height:auto;width:120px;grid-row:span 2;margin:0}.does p{margin-top:4px}.rows li{grid-template-columns:minmax(0,1fr) 78px;gap:8px;font-size:16px}.chips label{font-size:16px}}
 </style>
 </head>
 <body>
@@ -101,9 +101,9 @@ footer{padding:28px max(20px,calc((100vw - 1080px)/2)) 40px;color:var(--soft)}
 <section class="band amber">
   <h2>The app keeps the plan going</h2>
   <div class="does">
-    <div><img alt="" src="@@16-chunk-studying:300@@"><h3>One piece at a time</h3><p>Press start and a timer runs for that piece only.</p></div>
-    <div><img alt="" src="@@07-chunk:300@@"><h3>It works around your week</h3><p>Add practice, work or a game, and pieces go in the time that’s left.</p></div>
-    <div><img alt="" src="@@15-chunk:300@@"><h3>Miss a day and it moves</h3><p>What you didn’t get to goes into the days before it’s due.</p></div>
+    <div><img alt="" src="@@timer@@"><h3>One piece at a time</h3><p>Press start and a timer runs for that piece only.</p></div>
+    <div><img alt="" src="@@week@@"><h3>It works around your week</h3><p>Add practice, work or a game, and pieces go in the time that’s left.</p></div>
+    <div><img alt="" src="@@carry@@"><h3>Miss a day and it moves</h3><p>What you didn’t get to goes into the days before it’s due.</p></div>
   </div>
 </section>
 <section class="band dark" id="join">

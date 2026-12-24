@@ -1698,3 +1698,17 @@ either the app names tasks or the videos stop showing it. Shreyas to decide.
   brains", which made a medical claim and would reveal a condition by joining.
 - **Step names on the page** are fixed lists per kind of assignment. Minutes and days
   come from the real planner. The page says the app doesn't write step names yet.
+
+## 2026-12-24 — Old mascot poses retired
+
+Shreyas: keep the main mascot, get rid of the rest, redesign them. **Supersedes**
+"do not take mascot art from anywhere else" and "all the mascot poses" being kept
+in the redesign.
+- **Main mascot:** read as the log-chewing beaver at the top of the landing page,
+  `design/mascot/10-chunk-working.png`.
+- **New poses:** `design/mascot-v2/` (timer, week, carry, cheer, worried), drawn in
+  code to match it. Run `node design/mascot-v2/draw.js` after editing. Waiting for
+  Shreyas's approval of the look.
+- The landing page uses only the main mascot and new poses. The sample video and
+  the app still use old ones; both are parked and change when they resume. Old
+  files are not deleted, because the app imports them.
