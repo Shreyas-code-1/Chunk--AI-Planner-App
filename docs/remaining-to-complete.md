@@ -1,49 +1,54 @@
 # What's left before Chunk is complete
 
-Snapshot 2026-09-29, from `main` at `b38d3dc`. Open questions stay numbered as
-in `v2-and-remaining-screens-questions.md` (Q1–Q17).
+Snapshot 2026-12-24, from `main` at `ba4685c` (replaces the 29 Sep snapshot,
+which predated the 1 Oct merges). Open questions stay numbered as in
+`v2-and-remaining-screens-questions.md`. Rejection risks and the store-side
+checklist are in `v1-readiness.md`; this file does not repeat their detail.
 
-## Blockers (the app can't ship without these)
-**Update 29 Sep:** the partner's branch `origin/codex/revenuecat-auth-integration`
-has real email sign-in, Apple/Google sign-in, the EAS build setup, and
-RevenueCat purchase and restore. It's not merged into `main` yet. `usePro()`
-still always returns false there.
+## Done since the last snapshot
+- Real email sign-in (OTP), Apple/Google sign-in (browser OAuth), RevenueCat
+  offerings/purchase/restore, identity sync (1 Oct merge). All billing and
+  Apple/Google UI is hidden or explained in Expo Go via `isBillingAvailable()`.
+- Local persistence on the phone: work, onboarding draft and progress, logs,
+  username, AI consent, events (1 Oct and 7 Oct).
+- EAS Update: Expo Go opens the app with no dev server (`npm run publish`).
+- Events: fixed-time blocks, + screen tabs, event form, Today's Path (7 Oct).
+  **Not yet published** — run `npm run publish` for the Expo Go link to show it.
+- Log out on Profile. AI consent screen.
 
-1. **Real sign-in** (Q3). 2.18/2.19 are fake: no email is sent and any code
-   passes. Waiting on the partner's auth code: push it or rule it out.
-2. **Persistence.** Work and onboarding answers live only in memory, so a
-   restart loses everything. Needs Supabase read/write endpoints, and depends on 1.
-3. **Migration 0002** (Q17) has to be run by hand in the Supabase dashboard.
-4. **First EAS dev build.** RevenueCat, Apple Sign In and app blocking can't
-   run in Expo Go.
-5. **Billing.** `usePro` is a stub (`isBillingAvailable = false`). Needs
-   RevenueCat wired in, plus a decision on what Pro unlocks and whether the
-   paywall can be skipped.
-6. **Apple/Google sign-in**: both currently throw "needs a development build".
-7. **Account deletion** (Q2). Apple requires in-app deletion. (Log out is done: 29 Sep, on Profile.)
+## Blockers before App Store submission
+1. **Paywall copy** sells AI features that don't exist. Build them or rewrite.
+2. **Account deletion** (Q2) — not built. Required by Apple 5.1.1(v).
+3. **Privacy policy / terms** — `PRIVACY_POLICY_URL` is an example.com placeholder.
+4. **Cloud sync** — data is phone-only; Log in copy claims "save across
+   devices". Needs Supabase read/write in `src/api`. Not verified whether
+   migrations `0002`/`0003` have been run on the live project.
+5. **Real purchases untested** — needs an EAS dev/production build and a
+   sandbox buy/restore.
+6. **Unused mic permission** from the `expo-audio` plugin in `app.json`.
+7. **Ownership**: bundle id `com.caidenn2.chunk` is permanent once submitted;
+   decide it. EAS project is now `shreyas_chunk`.
 
 ## Features not built
-8. **Section 4, AI tutor (4.1–4.5).** Needs 1 and a server function. The AI
-   consent screen is built (29 Sep); see the decision log.
-9. **Notifications/reminders.** `expo-notifications` is installed but not used;
-   the Reminders button on 5.2 does nothing (Q1).
-10. **Preferences screen** (Q1), which also has no frame.
-11. **Classroom/Canvas import** (Q4). Toggles are disabled.
-12. **Focus midpoint pause** (Q16). The timer runs straight through.
-13. **Engine messages with no frame** (Q9): past bedtime, moved to tomorrow,
-    "let one go?", submit order, "split it smaller?".
-14. **Bedtime question** in onboarding (Q6). Currently a 10:30 PM default.
-15. **Adaptive learning** is built but switched off (`LEARNING_ENABLED = false`).
+- Section 4 AI tutor (4.1–4.5): no Edge Functions exist yet.
+- Notifications/reminders (Q1): `expo-notifications` installed, unused.
+- Preferences screen (Q1, no frame); Classroom/Canvas import (Q4).
+- Focus midpoint pause (Q16); engine messages with no frame (Q9);
+  bedtime question in onboarding (Q6, default 10:30 PM).
+- Real streak (currently 0-or-1 placeholder).
+- Adaptive learning built but off (`LEARNING_ENABLED = false`).
 
 ## Decisions still open
-- Q7 due times, Q8 batch grouping on 3.2, Q10 mode chip/first-action styling,
-  Q11–Q14 provisional values, Q15 small dreaded tasks splitting across days.
-- 41 `TODO(design)` markers in `src/` for UI that has no frame.
+- Q7, Q8, Q10–Q15 (see the questions file). 51 `TODO(design)` markers in `src/`.
 
-## Release
-- TestFlight build, App Store listing, privacy policy (needed for the AI and
-  account data), and a full pass on a physical iPhone.
+## Code health
+- 6 lint errors (`react-hooks/*`), listed in `v1-readiness.md`.
+- `npm audit`: build-tooling only; `npm audit fix` clears the high one.
+- Fresh cloud containers have no `node_modules`: run `npm install` before
+  `npm test` / `npm run typecheck`. Last verified green: 517 tests, 1 Oct
+  (events added tests since; not re-run in this snapshot).
 
 ## Suggested order
-Settle auth (1) → persistence + 0002 (2, 3) → EAS build (4) → billing, Apple
-sign-in, deletion (5–7) → notifications (9) → section 4 (8) → release.
+Publish events → paywall copy, privacy policy, mic permission (quick) →
+account deletion → Supabase sync → EAS production build + sandbox purchase →
+notifications → section 4 → TestFlight.
