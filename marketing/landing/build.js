@@ -18,7 +18,7 @@ const setting = (name) => {
 const config = {
   url: setting('EXPO_PUBLIC_SUPABASE_URL').replace(/\/$/, ''),
   key: setting('EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY'),
-  contact: 'Shreyaskondeti75@gmail.com',
+  contact: 'rajkondeti@gmail.com',
 };
 if (live && !config.key.startsWith('sb_publishable_')) throw new Error('EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY must be the publishable key (sb_publishable_...)');
 

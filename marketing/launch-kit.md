@@ -9,7 +9,7 @@ Nothing is live yet. In order:
 
 1. **Database.** Supabase dashboard, SQL Editor, paste all of
    `supabase/migrations/0004_waitlist.sql`, Run.
-2. **Contact address.** Set to Shreyaskondeti75@gmail.com in
+2. **Contact address.** Set to rajkondeti@gmail.com in
    `marketing/landing/build.js`. Check it for removal requests.
 3. **Build** with the project URL and the publishable key (never the secret one):
 
