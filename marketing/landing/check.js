@@ -10,7 +10,7 @@ const url = `file://${path.join(__dirname, 'out/index.html')}`;
 const build = (args, env = {}) => execFileSync('node', [path.join(__dirname, 'build.js'), ...args], { env: { ...process.env, ...env }, stdio: 'inherit' });
 
 (async () => {
-  build(['--live'], { EXPO_PUBLIC_SUPABASE_URL: 'https://waitlist.test', EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test', WAITLIST_CONTACT: 'hello@waitlist.test' });
+  build(['--live'], { EXPO_PUBLIC_SUPABASE_URL: 'https://waitlist.test', EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test' });
   const browser = await chromium.launch();
   const open = async (query = '', status = 200) => {
     const context = await browser.newContext({ viewport: { width: 360, height: 740 }, reducedMotion: 'reduce' });

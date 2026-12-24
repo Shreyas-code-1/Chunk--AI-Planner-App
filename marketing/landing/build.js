@@ -1,6 +1,6 @@
 /* global __dirname */
 // node marketing/landing/build.js            preview: saves nothing, says so
-// node marketing/landing/build.js --live     needs the three variables below
+// node marketing/landing/build.js --live     needs the two variables below
 //
 // Writes one self-contained file, out/index.html, that any static host can serve.
 const { execFileSync } = require('child_process');
@@ -14,11 +14,11 @@ const setting = (name) => {
   if (!process.env[name]) throw new Error(`--live needs ${name}`);
   return process.env[name];
 };
-// All three are public: they end up in the page. Never put a secret key here.
+// All of these are public: they end up in the page. Never put a secret key here.
 const config = {
   url: setting('EXPO_PUBLIC_SUPABASE_URL').replace(/\/$/, ''),
   key: setting('EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY'),
-  contact: setting('WAITLIST_CONTACT'),
+  contact: 'Shreyaskondeti75@gmail.com',
 };
 if (live && !config.key.startsWith('sb_publishable_')) throw new Error('EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY must be the publishable key (sb_publishable_...)');
 

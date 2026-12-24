@@ -21,7 +21,7 @@ const variant = Object.hasOwn(HEADLINES, headline) ? headline : 'a';
 const from = query.get('from') ?? '';
 const source = ['tiktok', 'instagram', 'youtube'].includes(from) ? from : 'other';
 $('headline').textContent = HEADLINES[variant];
-$('contact').textContent = CONFIG.contact || '(contact address goes here before this page is live)';
+$('contact').textContent = CONFIG.contact;
 
 function store(key: string, value?: string | null): string | null {
   try {

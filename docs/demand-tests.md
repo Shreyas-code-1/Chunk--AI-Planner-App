@@ -83,7 +83,7 @@ Steps 1 and 2 are drafted and waiting for Shreyas's review: the brief is
 coming) and said to do everything else without asking first. Done: the landing
 page (`marketing/landing/`), the waitlist database, and the scripts, replies,
 posting plan and results queries (`marketing/launch-kit.md`). Not live: it needs
-the migration run, a public contact address and a host.
+the migration run and a host. Shreyas chose the public contact address.
 
 New bar for step 4, replacing "50+ real assignments commented", since videos now
 ask for the word CHUNK. A judgement, not a standard: after 12 videos, 100+ CHUNK

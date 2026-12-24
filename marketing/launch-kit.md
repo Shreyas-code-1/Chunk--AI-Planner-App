@@ -9,13 +9,12 @@ Nothing is live yet. In order:
 
 1. **Database.** Supabase dashboard, SQL Editor, paste all of
    `supabase/migrations/0004_waitlist.sql`, Run.
-2. **Contact address.** Pick an email that can be public. Students use it to ask
-   to be removed. Don't use a personal one.
-3. **Build** with the project URL, the publishable key (never the secret one) and
-   that address:
+2. **Contact address.** Set to Shreyaskondeti75@gmail.com in
+   `marketing/landing/build.js`. Check it for removal requests.
+3. **Build** with the project URL and the publishable key (never the secret one):
 
    ```bash
-   EXPO_PUBLIC_SUPABASE_URL=... EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=... WAITLIST_CONTACT=... node marketing/landing/build.js --live
+   EXPO_PUBLIC_SUPABASE_URL=... EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=... node marketing/landing/build.js --live
    ```
 
 4. **Host** `marketing/landing/out/index.html`. It is one file, so any static host
