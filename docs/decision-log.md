@@ -1664,3 +1664,12 @@ Shreyas put building on hold until demand is tested. Plan and ideas:
   $95.88 yearly and $10.99 monthly. Not yet changed in the app or RevenueCat.
 - Three assignments active on Free; a fourth is saved with its due date but not
   cut up or scheduled. **Supersedes** "only adding is limited" from earlier today.
+
+## 2026-12-24 — Marketing skills installed
+
+github.com/coreyhaines31/marketingskills (v2.14.65, MIT, 53 skills) copied into
+`~/.claude/skills` of this cloud container at Shreyas's request. Not in the
+repo, so a fresh container must reinstall it:
+`npx skills add coreyhaines31/marketingskills -a claude-code` (from the project's
+README; this container used a clone and copy instead).
+The work plan is in `docs/demand-tests.md` and waits for Shreyas's all clear.

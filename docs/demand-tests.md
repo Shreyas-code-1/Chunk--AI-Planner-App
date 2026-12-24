@@ -73,3 +73,31 @@ assignments cut on the page are the result; comments alone are not demand.
 **Style (Shreyas, 24 Dec):** fully animated, no AI-generated characters and
 Shreyas not on camera yet. It should feel organic, not like an ad. Posted
 organically, no paid ads.
+
+## Work plan — proposed 24 Dec, waiting for Shreyas's all clear
+Nothing below has started. Shreyas approves each step's result before the next.
+
+1. **Brief.** One page on who Chunk is for, the promise, and words we can and
+   can't use, drawn from existing docs. Every marketing skill reads it.
+   (`product-marketing` skill)
+2. **One sample video.** 15 to 20 seconds, vertical, made with code from the
+   existing beaver poses. Readable with the sound off.
+   - 0-3 s: "your 5-page essay is due friday" and a huge log lands
+   - 3-7 s: the beaver chews it
+   - 7-14 s: it splits into five real tasks, each with minutes
+   - 14-18 s: "i'm building this. comment CHUNK for the app"
+   Shreyas approves the look before any more are made.
+3. **Landing page.** Try cutting an assignment, "in progress, not out yet", age
+   check, waitlist email, free or $44.99 a year choice. Built and tested here;
+   it goes live only when Shreyas says so. (`copywriting`, `cro`, `signup`)
+4. **Video batch.** Turn the sample into a template where only the hook,
+   assignment and tasks change. Shreyas's free model writes scripts from a
+   prompt we supply; this session checks and renders them.
+   (`social`, `video`)
+5. **Post and count.** Shreyas posts and sends links to commenters. Results are
+   judged against the bars above.
+
+The page must be live before the first video is posted.
+Needed from Shreyas later: which accounts to post on, and where to host the
+page. Check on the real accounts whether a bio link and automatic replies are
+available.
