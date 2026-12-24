@@ -74,8 +74,11 @@ assignments cut on the page are the result; comments alone are not demand.
 Shreyas not on camera yet. It should feel organic, not like an ad. Posted
 organically, no paid ads.
 
-## Work plan — proposed 24 Dec, waiting for Shreyas's all clear
-Nothing below has started. Shreyas approves each step's result before the next.
+## Work plan — approved by Shreyas, 24 Dec
+Steps 1 and 2 are drafted and waiting for Shreyas's review: the brief is
+`.agents/product-marketing.md`, the sample is `marketing/video/` (run
+`node marketing/video/render.js essay`). Steps 3 to 5 have not started.
+Shreyas approves each step's result before the next.
 
 1. **Brief.** One page on who Chunk is for, the promise, and words we can and
    can't use, drawn from existing docs. Every marketing skill reads it.

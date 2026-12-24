@@ -1,0 +1,174 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(fonts/PaytoneOne_400Regular.ttf)}
+@font-face{font-family:O;font-weight:700;src:url(fonts/Onest_700Bold.ttf)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#FFFBF5;color:#3A2A20;font:700 46px/1.25 O}
+.scene,.abs{position:absolute}
+.scene{inset:0;display:none;overflow:hidden}
+h1{position:absolute;left:80px;width:860px;font:400 104px/1.12 P;text-wrap:balance}
+h2{position:absolute;left:80px;width:820px;font:700 58px/1.25 O;text-wrap:balance}
+svg{position:absolute;left:0;top:0;overflow:visible}
+img{position:absolute}
+</style>
+<div class="scene" id="s1" style="background:#FFFBF5">
+  <div class="abs" style="left:0;right:0;top:1470px;bottom:0;background:#FBE3C4"></div>
+  <h1 id="hook" style="top:240px"></h1><h2 id="twist" style="top:640px"></h2>
+  <img id="sad" src="../../design/mascot/09-chunk.png" style="width:330px;left:50px;top:1160px">
+  <svg id="big" width="1080" height="1920"></svg>
+</div>
+<div class="scene" id="s2" style="background:#FA7814">
+  <h1 id="eat" style="top:240px">chunk eats big assignments</h1>
+  <img id="chew" src="../../design/mascot/10-chunk-working.png" style="width:1000px;left:30px;top:640px">
+  <svg id="chips" width="1080" height="1920"></svg>
+</div>
+<div class="scene" id="s3" style="background:#FFFBF5">
+  <h1 id="headA" style="top:220px">now it's 5 small ones</h1>
+  <h1 id="headB" style="top:220px">tonight is just this one</h1>
+  <svg id="rows" width="1080" height="1920"></svg>
+  <img id="cheer" src="../../design/mascot/17-chunk-cheering.png" style="width:470px;left:270px;top:1370px">
+</div>
+<div class="scene" id="s4" style="background:#FBE3C4">
+  <h1 id="ctaA" style="top:240px">comment CHUNK for the app</h1>
+  <h2 id="ctaB" style="top:625px">i'm building it right now. it's not out yet</h2>
+  <img id="wave" src="../../design/mascot/03-chunk-mascot-waving.png" style="width:640px;left:190px;top:1090px">
+  <div id="bubble" class="abs" style="left:300px;top:870px;width:480px;height:170px;background:#3A2A20;border-radius:44px;color:#FFFBF5;font:400 96px/160px P;text-align:center">
+    <span id="typed"></span><span id="caret">|</span>
+    <svg width="60" height="40" style="left:210px;top:168px"><path d="M0 0H60L30 38Z" fill="#3A2A20"/></svg></div>
+</div>
+<script src="scripts.js"></script>
+<script>
+const S = SCRIPTS[new URLSearchParams(location.search).get('script') || 'essay'];
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const p = (t, from, len) => clamp((t - from) / len);
+const out = (x) => 1 - (1 - x) ** 3;
+const inOut = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2);
+const back = (x) => 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2;
+const mix = (a, b, x) => a + (b - a) * x;
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 3) * 43758.5; return x - Math.floor(x); };
+const pop = (el, x) => { el.style.opacity = x > 0 ? 1 : 0; el.style.transform = `scale(${mix(0.6, 1, back(x))})`; };
+const INK = '#2A1712';
+
+// A log drawn in the chewing pose's style: rounded bark, cut face on the right.
+function log(x, y, w, h, { bark = '#7A4526', grain = '#5A2F17', left = 'round' } = {}) {
+  const r = h * 0.2, s = 9;
+  const curve = left === 'round' ? r : r * 0.9;
+  let g = `<path d="M${x + curve} ${y}H${x + w - r}V${y + h}H${x + curve}A${curve} ${h / 2} 0 0 1 ${x + curve} ${y}Z" fill="${bark}" stroke="${INK}" stroke-width="${s}" stroke-linejoin="round"/>`;
+  if (h > 200) [0.13, 0.88].forEach((f, i) => {
+    g += `<path d="M${x + curve + w * (0.03 + i * 0.12)} ${y + h * f}h${Math.max(0, w * 0.55 - r)}" stroke="${grain}" stroke-width="${s}" stroke-linecap="round"/>`;
+  });
+  const cx = x + w - r, cy = y + h / 2;
+  g += `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${h / 2}" fill="#F6CE94" stroke="${INK}" stroke-width="${s}"/>`;
+  g += [0.62, 0.3].map((k) => `<ellipse cx="${cx}" cy="${cy}" rx="${r * k}" ry="${(h / 2) * k}" fill="none" stroke="#D99A55" stroke-width="6"/>`).join('');
+  return g;
+}
+const text = (s, x, y, size, fill, { font = 'P', anchor = 'start', o = 1 } = {}) =>
+  `<text x="${x}" y="${y}" font-family="${font}" font-weight="${font === 'O' ? 700 : 400}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" opacity="${o}">${s}</text>`;
+const chip = (x, y, size, rot, o = 1) =>
+  `<path transform="translate(${x} ${y}) rotate(${rot}) scale(${size})" d="M-1 -.5L.7 -.8L1 .6L-.5 .8Z" fill="#F6CE94" stroke="${INK}" stroke-width=".22" stroke-linejoin="round" opacity="${o}"/>`;
+
+const HIT = 0.6, S2 = 3.3, S3 = 5.9, SPLIT = 6.6, FOCUS = 10.6, S4 = 13.4;
+window.DURATION = 18;
+window.CUES = {
+  thud: [HIT], crunch: [3.45, 3.85, 4.25, 4.65, 5.05, 5.45], crack: [SPLIT],
+  pop: [...S.tasks.map((_, i) => SPLIT + 0.5 + i * 0.14), FOCUS + 0.1],
+  key: [0, 1, 2, 3, 4].map((i) => S4 + 1.3 + i * 0.16),
+};
+$('hook').textContent = S.hook; $('twist').textContent = S.twist;
+
+window.render = (t) => {
+  const scene = t < S2 ? 1 : t < S3 ? 2 : t < S4 ? 3 : 4;
+  [1, 2, 3, 4].forEach((n) => { $('s' + n).style.display = n === scene ? 'block' : 'none'; });
+
+  if (scene === 1) {
+    const fall = p(t, 0.15, HIT - 0.15) ** 2;
+    const since = t - HIT;
+    const shake = since > 0 ? Math.exp(-since * 7) * 26 : 0;
+    $('s1').style.transform = `translate(${Math.sin(t * 90) * shake}px,${Math.cos(t * 75) * shake}px)`;
+    const squash = since > 0 ? 1 - 0.12 * Math.exp(-since * 9) * Math.cos(since * 28) : 1.05;
+    const h = 470, y = mix(-700, 1500 - h, fall);
+    let g = `<g transform="translate(0 ${1500 * (1 - squash)}) scale(1 ${squash})">` + log(400, y, 630, h);
+    S.log.forEach((l, i) => { g += text(l, 645, y + 222 + i * 104, 96, '#FFF6E6', { anchor: 'middle' }); });
+    g += '</g>';
+    if (since > 0 && since < 0.7) for (let i = 0; i < 9; i++) {
+      const a = Math.PI * (1.05 + rnd(i) * 0.9), v = 500 + rnd(i + 9) * 500;
+      g += chip(700 + Math.cos(a) * v * since * 1.3, 1480 + Math.sin(a) * v * since + 1500 * since ** 2, 24 + rnd(i + 20) * 18, since * 500 * (rnd(i) - 0.5));
+    }
+    $('big').innerHTML = g;
+    const hop = since > 0 && since < 0.5 ? Math.sin((since / 0.5) * Math.PI) * 210 : 0;
+    $('sad').style.transform = `translateY(${-hop}px) rotate(${hop / 20}deg) scaleY(${1 + 0.015 * Math.sin(t * 5)})`;
+    $('sad').style.transformOrigin = '50% 100%';
+    const tw = out(p(t, 1.5, 0.3));
+    $('twist').style.opacity = tw; $('twist').style.transform = `translateY(${(1 - tw) * 30}px)`;
+  }
+
+  if (scene === 2) {
+    const u = t - S2, beat = (u % 0.4) / 0.4;
+    const bite = Math.sin(beat * Math.PI) ** 2;
+    const inn = back(p(t, S2, 0.35));
+    pop($('eat'), p(t, S2, 0.25)); $('eat').style.transformOrigin = '0 50%';
+    $('chew').style.transformOrigin = '45% 100%';
+    $('chew').style.transform = `translateY(${(1 - inn) * 900 + bite * 16}px) rotate(${bite * 2.6 - 1.3}deg) scale(${1 + bite * 0.02},${1 - bite * 0.035})`;
+    let g = '';
+    for (let i = 0; i < 42; i++) {
+      const s = t - (3.45 + 0.4 * Math.floor(i / 7));
+      if (s < 0 || s > 0.9) continue;
+      const a = -Math.PI * (0.02 + rnd(i) * 0.3), v = 600 + rnd(i + 50) * 700;
+      g += chip(850 + Math.cos(a) * v * s, 1080 + Math.sin(a) * v * s + 1500 * s * s, 18 + rnd(i + 80) * 26, s * 700 * (rnd(i + 5) - 0.5));
+    }
+    $('chips').innerHTML = g;
+  }
+
+  if (scene === 3) {
+    const total = S.tasks.reduce((n, x) => n + x[1], 0);
+    const LX = 80, LW = 880, LH = 380, LY = 700;
+    const focus = inOut(p(t, FOCUS, 0.4));
+    let at = LX, g = '', labels = '';
+    const wob = t < SPLIT ? Math.sin(t * 70) * 7 * p(t, S3 + 0.2, 0.5) : 0;
+    const pieces = S.tasks.map(([name, min, day], i) => {
+      const w0 = (min / total) * LW, x0 = at; at += w0;
+      const m = inOut(p(t, SPLIT + i * 0.14, 0.6));
+      const burst = Math.sin(clamp(p(t, SPLIT, 0.5)) * Math.PI) * (i - 2) * 26;
+      // Row width follows minutes, like the app's log.
+      const w = mix(w0 + 40, 510 + (min - 15) * 4, m), h = mix(LH, 146, m);
+      const x = mix(x0 - 20, 80, m) + burst * (1 - m) + wob, y = mix(LY, 500 + i * 170, m);
+      const dim = i ? 1 - focus * 0.72 : 1;
+      const grow = i === 0 ? 1 + 0.06 * back(focus) * (focus > 0 ? 1 : 0) : 1;
+      const showT = p(t, SPLIT + 0.5 + i * 0.14, 0.2);
+      const hot = i === 0 && focus > 0.5;
+      return `<g opacity="${dim}" transform="translate(${80 * (1 - grow)} ${573 * (1 - grow)}) scale(${grow})">` +
+        log(x, y, w, h, hot ? { bark: '#FA7814', grain: '#D95F06' } : {}) +
+        (showT ? text(name, x + 44, y + 66, 44, hot ? INK : '#FFF6E6', { font: 'O', o: showT }) +
+          text(`${min} min`, x + 44, y + 116, 38, hot ? INK : '#FBE3C4', { font: 'O', o: showT }) +
+          text(day, x + w + 22, y + 88, 38, '#6A5648', { font: 'O', o: showT }) : '') + '</g>';
+    });
+    g = pieces.reverse().join('');
+    const lab = 1 - p(t, SPLIT, 0.12);
+    if (lab) labels = text(S.log.join(' '), LX + LW / 2 - 40 + wob, LY + LH / 2 + 34, 100, '#FFF6E6', { anchor: 'middle', o: lab });
+    const s = t - SPLIT;
+    if (s > 0 && s < 0.9) for (let i = 0; i < 20; i++) {
+      const a = -Math.PI * rnd(i), v = 500 + rnd(i + 30) * 900;
+      labels += chip(120 + rnd(i + 7) * 800 + Math.cos(a) * v * s * 0.5, LY + 180 + Math.sin(a) * v * s + 1700 * s * s, 18 + rnd(i + 11) * 24, s * 800 * (rnd(i + 3) - 0.5));
+    }
+    if (t < SPLIT) g = log(LX - 20 + wob, LY, LW + 40, LH);
+    $('rows').innerHTML = g + labels;
+    pop($('headA'), t < FOCUS ? p(t, SPLIT + 0.2, 0.25) : 0); $('headA').style.transformOrigin = '0 50%';
+    pop($('headB'), p(t, FOCUS - 0.05, 0.25)); $('headB').style.transformOrigin = '0 50%';
+    const c = p(t, FOCUS + 0.2, 0.35);
+    $('cheer').style.transform = `translateY(${(1 - back(c)) * 700 - Math.abs(Math.sin((t - FOCUS) * 7)) * 34 * c}px)`;
+  }
+
+  if (scene === 4) {
+    pop($('ctaA'), p(t, S4, 0.25)); $('ctaA').style.transformOrigin = '0 50%';
+    const b = out(p(t, S4 + 0.5, 0.3));
+    $('ctaB').style.opacity = b; $('ctaB').style.transform = `translateY(${(1 - b) * 30}px)`;
+    const bb = p(t, S4 + 0.95, 0.3);
+    pop($('bubble'), bb); $('bubble').style.transformOrigin = '50% 120%';
+    $('typed').textContent = 'CHUNK'.slice(0, Math.max(0, Math.floor((t - S4 - 1.3) / 0.16) + 1));
+    $('caret').style.opacity = Math.floor(t * 2.5) % 2 ? 0 : 1;
+    $('wave').style.transformOrigin = '50% 100%';
+    $('wave').style.transform = `translateY(${(1 - back(p(t, S4 + 0.1, 0.4))) * 900}px) rotate(${Math.sin(t * 5) * 2.5}deg)`;
+  }
+};
+</script>

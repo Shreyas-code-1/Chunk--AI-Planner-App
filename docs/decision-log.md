@@ -1673,3 +1673,12 @@ repo, so a fresh container must reinstall it:
 `npx skills add coreyhaines31/marketingskills -a claude-code` (from the project's
 README; this container used a clone and copy instead).
 The work plan is in `docs/demand-tests.md` and waits for Shreyas's all clear.
+
+## 2026-12-24 — Marketing plan approved; videos show named tasks
+
+Shreyas approved the work plan in `docs/demand-tests.md`, in its order.
+
+**Open:** the approved video shows pieces with real task names ("find your
+quotes"). Today's planner titles them "Part 1 of 5" (`src/planner/split.ts`), and
+the agreed scope for resuming the build is "no new features". Before release,
+either the app names tasks or the videos stop showing it. Shreyas to decide.
