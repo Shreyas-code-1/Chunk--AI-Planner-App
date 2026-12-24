@@ -32,7 +32,7 @@ uses **a different pose per screen** — the mascot is not one image, and
 take mascot art from anywhere else, and do not hand-copy it: asset UUIDs change
 with every board export, so re-run the script.
 
-- The design is final. We are **translating** it, not reimplementing it. Do not
+- **Superseded 24 Dec: full redesign in progress, see `docs/decision-log.md`.** The design is final. We are **translating** it, not reimplementing it. Do not
   change spacing, colour, type size, weight, radius or shadow. The scale is
   uneven on purpose (12, 11.5, 14.5, 13.5 all appear); do not harmonise it.
 - All values live in `src/theme/tokens.ts`. Screens read tokens, never literals.

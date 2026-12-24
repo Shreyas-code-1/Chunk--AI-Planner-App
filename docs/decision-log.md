@@ -1601,3 +1601,26 @@ to `feature/events` (840b346) and pushed. This also brought in everything
 persistence, EAS Update setup). No new EAS Update was published: the normal
 Expo Go link (EAS branch `main`) shows events only after the next
 `npm run publish`.
+
+## 2026-12-24 — Full redesign: Claude designs every screen from scratch
+
+Shreyas's answers to the four kickoff questions in `docs/redesign-kickoff.md`:
+
+1. **Design source:** no new board. Claude designs the screens from scratch.
+2. **Kept:** the orange palette, every mascot pose in `design/mascot/`, logs
+   (currency) and the streak. **Redesigned:** fonts, text/copy, layout and UI
+   elements.
+3. **Scope:** all screens: onboarding, app screens, paywall, settings.
+4. **Delivery:** in a batch, not one screen at a time.
+
+**Supersedes** the `CLAUDE.md` rules "the design is final, we are translating
+it", "`design/board.html` is the single source of truth" and "do not change
+spacing, type size, weight, radius or shadow; do not harmonise the scale".
+Still in force: the orange palette values, mascot art only from
+`design/mascot/`, all values in `src/theme/tokens.ts`, the two-shadow rule,
+the architecture and security rules. Behaviour still follows the brief.
+
+Tooling: gstack (github.com/garrytan/gstack, v1.114.1.0, core + design packs)
+installed into `~/.claude/skills` of this cloud container at Shreyas's
+request. It is not in the repo, so a fresh container must reinstall it:
+`git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup --yes --pack core,design`.
