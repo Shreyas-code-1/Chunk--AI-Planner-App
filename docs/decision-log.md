@@ -1653,3 +1653,14 @@ Shreyas delegated the first two ("come up with something reasonable",
 
 **Order of work (Shreyas):** check whether the app is worth building with
 gstack, then market research. Screen building waits on that.
+
+## 2026-12-24 — Demand first; price and free limit revised; building paused
+
+Shreyas put building on hold until demand is tested. Plan and ideas:
+`docs/demand-tests.md`. Agreed for when building resumes:
+- All screens in direction A, no new features (AI, sync, reminders) until
+  students come back on their own.
+- Pro starts at $44.99 a year or $9.99 a month. **Supersedes** $7.99/mo billed
+  $95.88 yearly and $10.99 monthly. Not yet changed in the app or RevenueCat.
+- Three assignments active on Free; a fourth is saved with its due date but not
+  cut up or scheduled. **Supersedes** "only adding is limited" from earlier today.

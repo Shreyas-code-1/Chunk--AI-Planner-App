@@ -1,0 +1,62 @@
+# Demand tests before building (2026-12-24)
+
+Shreyas: find out whether people want Chunk before building more. The current
+version isn't good enough to be worth protecting. A marketing skill is coming
+from Shreyas; nothing here is published or started yet.
+
+## Ranked by how much a yes means
+| Signal | Worth |
+|---|---|
+| Likes, "cool idea" | Almost nothing |
+| Waitlist email | Weak |
+| Sends a real assignment to be cut up | Medium |
+| Comes back with a second one unprompted | Strong |
+| A parent or adult student pays | Strongest |
+
+## Ideas
+1. **"Send me your assignment" videos.** Film a real assignment being cut into
+   chunks, then ask viewers to comment theirs. Replies become the next videos.
+2. **Landing page with a working cutter.** Type one assignment, see it cut up,
+   then join the waitlist. `src/planner/` is pure code, so it may run on the
+   web without a server (not checked).
+3. **Chunk by hand.** Do it over text for 10 students for two weeks. Counts who
+   sends a second assignment.
+4. **Price test on the page.** Free and $44.99 a year shown side by side; the
+   choice is recorded, then the page says it isn't out yet. No money taken.
+5. **Message test.** Same page, three headlines: big work feels small / stop
+   starting at 11 pm / homework help for ADHD brains.
+6. **Referral line.** Share a link to move up the list. Counts invites, not
+   just signups.
+7. **Ask one honest question** in school group chats, clubs and student
+   communities that allow it: "What was your last big assignment, and how did
+   you get it done?"
+8. **Paid founding spots** for parents and students 18+, refundable. Later,
+   only after 1 to 3 show demand, and only with a real delivery date.
+
+## Plan: two weeks, set the bar first
+Suggested bars are judgement, not industry standards.
+
+| Test | Keep going | Change the idea |
+|---|---|---|
+| 10 to 15 videos | 50+ real assignments commented | under 10 |
+| Landing page, 300+ visitors | 10%+ join and 100+ cut something | under 3% join |
+| By hand, 10 students | 4+ send a second one unprompted | 0 or 1 |
+
+If videos work but nobody returns, it is entertainment, not a product.
+If the by-hand test works but videos do not, the problem is reach.
+
+## Rules
+- Ages 13+ only: ask age before email, and collect nothing from under-13s.
+- Collect only email, grade band and age check. Privacy notice, easy delete.
+- Say plainly that the app isn't out yet. No invented user counts, reviews or
+  scarcity.
+- Hide names, schools and teachers in any assignment shown in a video; get the
+  student's OK first.
+- TikTok does not offer lead-generation ads to under-18s, so start with unpaid
+  videos.
+
+## Decided 24 Dec, not to be built until Shreyas says so
+- Scope when building resumes: all screens in direction A, no new features.
+- Pro starts at **$44.99 a year or $9.99 a month**. Supersedes $95.88 and $10.99.
+- A free student's fourth active assignment is **saved but not cut up**.
+  Supersedes the earlier 24 Dec rule that limited adding.
