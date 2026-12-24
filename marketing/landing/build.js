@@ -33,9 +33,8 @@ const script = execFileSync('npx', ['--yes', 'esbuild@0.25.12', here('src/page.t
 const html = fs.readFileSync(here('index.html'), 'utf8')
   .replace('/*FONTS*/', () => fonts)
   .replace('/*SCRIPT*/', () => script.replace(/<\/script/gi, '<\\/script'))
-  .replace(/@@(\w+)@@/g, (_, pose) => data('image/svg+xml', fs.readFileSync(here('../../design/mascot-v2', `${pose}.svg`))))
-  .replace(/@@([\w-]+):(\d+)@@/g, (_, name, width) =>
-    data('image/webp', execFileSync('convert', [here('../../design/mascot', `${name}.png`), '-resize', `${width}x`, '-quality', '86', 'webp:-'])));
+  .replace(/@@([\w/-]+):(\d+)@@/g, (_, name, width) =>
+    data('image/webp', execFileSync('convert', [here('../../design', `${name}.png`), '-resize', `${width}x`, '-quality', '86', 'webp:-'])));
 
 fs.mkdirSync(here('out'), { recursive: true });
 fs.writeFileSync(here('out/index.html'), html);

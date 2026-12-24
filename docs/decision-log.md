@@ -1712,3 +1712,12 @@ in the redesign.
 - The landing page uses only the main mascot and new poses. The sample video and
   the app still use old ones; both are parked and change when they resume. Old
   files are not deleted, because the app imports them.
+
+## 2026-12-24 — New mascot poses come from Shreyas's ChatGPT sheet
+
+**Supersedes** the code-drawn poses from earlier today; `draw.js` and its SVGs are
+removed. Shreyas made one sheet of five poses in ChatGPT from the main mascot:
+`design/mascot-v2/sheet.png`, cut into `timer`, `week`, `carry`, `cheer` and
+`worried`. For another pose, attach the main mascot and ask for the same outline,
+colours and proportions. Each pose is about 430 px wide: enough for the page, but
+full-screen use needs a larger original.

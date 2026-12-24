@@ -26,7 +26,7 @@ brief for how it behaves. Regenerate the readable form with
 touched by that script.
 
 **Superseded 24 Dec for new work:** use only the main mascot
-(`design/mascot/10-chunk-working.png`) and the redrawn poses in
+(`design/mascot/10-chunk-working.png`) and the new poses in
 `design/mascot-v2/`. The older poses below stay only because the paused app still
 imports them.
 
