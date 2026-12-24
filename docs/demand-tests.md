@@ -60,3 +60,12 @@ If the by-hand test works but videos do not, the problem is reach.
 - Pro starts at **$44.99 a year or $9.99 a month**. Supersedes $95.88 and $10.99.
 - A free student's fourth active assignment is **saved but not cut up**.
   Supersedes the earlier 24 Dec rule that limited adding.
+
+## Video format — chosen by Shreyas, 24 Dec
+Marketing videos that show Chunk breaking down an assignment and end with
+"comment CHUNK for the app". Commenters get the landing page link, which says
+the app is in progress and not out yet. **Supersedes** idea 1's "send me your
+assignment" as the main video format; it can still be a follow-up video.
+
+Count per video: views, CHUNK comments, page visits, waitlist joins. Joins and
+assignments cut on the page are the result; comments alone are not demand.
