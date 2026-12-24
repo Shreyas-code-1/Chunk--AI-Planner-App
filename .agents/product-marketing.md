@@ -70,7 +70,8 @@ replan after a missed day. Never claim to be the first or only app to split work
 ## Must match the product
 Videos show pieces with real task names ("find your quotes"). **Today's app only
 says "Part 1 of 5"** (`src/planner/split.ts`). Naming tasks has to work before the
-app ships, or the videos must stop showing it.
+app ships, or the videos must stop showing it. The landing page also shows step names,
+from fixed lists, and says the app doesn't write them yet.
 
 ## Goal
 **Now:** find out if high schoolers want this. Path: comment CHUNK, open the page,

@@ -77,7 +77,18 @@ organically, no paid ads.
 ## Work plan — approved by Shreyas, 24 Dec
 Steps 1 and 2 are drafted and waiting for Shreyas's review: the brief is
 `.agents/product-marketing.md`, the sample is `marketing/video/` (run
-`node marketing/video/render.js essay`). Steps 3 to 5 have not started.
+`node marketing/video/render.js essay`).
+
+**Update, later on 24 Dec:** Shreyas parked the video style (a separate skill is
+coming) and said to do everything else without asking first. Done: the landing
+page (`marketing/landing/`), the waitlist database, and the scripts, replies,
+posting plan and results queries (`marketing/launch-kit.md`). Not live: it needs
+the migration run, a public contact address and a host.
+
+New bar for step 4, replacing "50+ real assignments commented", since videos now
+ask for the word CHUNK. A judgement, not a standard: after 12 videos, 100+ CHUNK
+comments and 300+ page visits means keep going; under 20 comments means change the
+hook or the idea. The page bar stays: 10%+ join and 100+ cut something.
 Shreyas approves each step's result before the next.
 
 1. **Brief.** One page on who Chunk is for, the promise, and words we can and

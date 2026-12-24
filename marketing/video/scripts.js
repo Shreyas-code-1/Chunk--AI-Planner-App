@@ -1,5 +1,6 @@
 // One entry per video. Only this file changes between videos.
-// Tasks are cut the way the planner does it: shortest first, 12 to 55 minutes.
+// Minutes here are made up. Before posting, take them from the landing page, which
+// uses the real planner (it gives a 3-hour essay 20, 35, 40, 40 and 45).
 window.SCRIPTS = {
   essay: {
     hook: 'your 5-page essay is due friday',

@@ -1,3 +1,4 @@
+/* global __dirname, Buffer */
 // node marketing/video/render.js [script] [out.mp4]      full video
 // node marketing/video/render.js [script] --stills DIR 1 4.5 9   single frames
 const { chromium } = require('playwright');

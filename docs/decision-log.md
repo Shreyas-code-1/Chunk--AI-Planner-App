@@ -1682,3 +1682,19 @@ Shreyas approved the work plan in `docs/demand-tests.md`, in its order.
 quotes"). Today's planner titles them "Part 1 of 5" (`src/planner/split.ts`), and
 the agreed scope for resuming the build is "no new features". Before release,
 either the app names tasks or the videos stop showing it. Shreyas to decide.
+
+## 2026-12-24 — Landing page and waitlist built, not live
+
+- **Shreyas:** video style waits for a separate skill; everything else goes ahead
+  without asking first. Going public still needs Shreyas (host, contact address,
+  running the SQL).
+- **Waitlist security.** Visitors aren't signed in, so `user_id = auth.uid()` can't
+  apply. `waitlist` and `page_counts` have RLS on, no policies and no grants; three
+  functions are the only way in, and none can read an email back. Stricter than the
+  standing rule, not an exception to follow elsewhere.
+- **Age.** Birth month and year are asked before the email, checked in the browser
+  and never sent. Someone in their 13th birth month waits until the next month.
+- **Headline C** is "Can't start? Cut it up." **Supersedes** "homework help for ADHD
+  brains", which made a medical claim and would reveal a condition by joining.
+- **Step names on the page** are fixed lists per kind of assignment. Minutes and days
+  come from the real planner. The page says the app doesn't write step names yet.
